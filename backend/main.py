@@ -1,24 +1,29 @@
-"""Local FastAPI slice for creating drafts and generating initial seating."""
+"""FastAPI routes for seating drafts, optimization runs, and accepted plans."""
 
 import math
 import os
 import re
+import json
 from collections.abc import Callable
+from hashlib import sha256
 from typing import Annotated
 from uuid import UUID, uuid4
 
-from fastapi import Depends, FastAPI, Header, Request, Response
+from fastapi import Depends, FastAPI, Header, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from backend.api.contracts import (
-    DRAFT_LIMIT, RUN_LIMIT, AssignmentView, DraftInput, DraftView, GuestInput,
-    LockInput, PreferenceView, ProofView, ResultView, RunInput, RunView,
-    TableInput, TimingsView, WeddingCreate, WeddingView, ZoneInput,
+    DRAFT_LIMIT, RUN_LIMIT, AcceptInput, AssignmentView, ComparisonView, DraftInput,
+    DraftView, GuestInput, LockInput, MoveView, PlanDetailView, PlanListView,
+    PlanSummaryView, PreferenceView, ProofView, ReplanPlanDetailView, ReplanProofView,
+    ReplanResultView, ResultView, RunInput, RunView, TableInput, TimingsView, WeddingCreate,
+    WeddingView, ZoneInput,
 )
-from backend.domain.seating import SeatingInput, SeatingInvariantError, SeatingResult
-from backend.persistence.local import Draft, MemoryRepository, RepositoryError, Run
+from backend.domain.replanning import ReplanResult
+from backend.domain.seating import Assignment, SeatingInput, SeatingInvariantError, SeatingResult, SolverStatus
+from backend.persistence.local import Draft, MemoryRepository, Plan, Repository, RepositoryError, Run, plan_assignments
 
 MAX_REQUEST_BYTES = 256 * 1024
 SAFE_ID = re.compile(r"^[a-zA-Z0-9_-]{1,80}$")
@@ -35,6 +40,8 @@ ERRORS = {
     "payload_too_large": (413, "The request exceeds the allowed size."),
     "draft_too_large": (413, "The normalized draft exceeds 192 KiB."),
     "invalid_input": (422, "Request validation failed."),
+    "invalid_candidate": (422, "Only a complete valid seating candidate can be accepted."),
+    "invalid_cursor": (400, "The plan history cursor is not valid for this wedding."),
     "internal_error": (500, "The seating service could not complete this request."),
 }
 
@@ -120,7 +127,15 @@ def _production_optimizer(problem: SeatingInput) -> SeatingResult:
     return solve_initial(problem)
 
 
-def _check_result(problem: SeatingInput, result: SeatingResult) -> None:
+def _production_replanner(problem: SeatingInput, previous: tuple[Assignment, ...]) -> ReplanResult:
+    from backend.optimization.replan import solve_replan
+
+    return solve_replan(problem, previous)
+
+
+def _check_result(
+    problem: SeatingInput, result: SeatingResult, *, infeasibility_status: SolverStatus | None = None,
+) -> None:
     from backend.optimization.verification import score_assignment, verify_assignment
 
     if result.diagnostic is not None and not re.fullmatch(r"[a-z][a-z0-9_]{0,79}", result.diagnostic):
@@ -135,11 +150,12 @@ def _check_result(problem: SeatingInput, result: SeatingResult) -> None:
     if result.best_bound is not None and not math.isfinite(result.best_bound):
         raise SeatingInvariantError("Solver bound is not finite.")
     if not has_plan:
+        proof_status = infeasibility_status or result.solver_status
         if result.preference is not None or result.source is not None:
             raise SeatingInvariantError("Result has candidate metadata without a plan.")
         if result.status == "INFEASIBLE" and not (
-            result.solver_status == "INFEASIBLE"
-            or (result.solver_status == "NOT_RUN" and result.diagnostic)
+            proof_status == "INFEASIBLE"
+            or (proof_status == "NOT_RUN" and result.diagnostic)
         ):
             raise SeatingInvariantError("Infeasibility proof is missing.")
         if result.status == "UNKNOWN" and result.solver_status not in {"UNKNOWN", "NOT_RUN"}:
@@ -164,10 +180,56 @@ def _check_result(problem: SeatingInput, result: SeatingResult) -> None:
         raise SeatingInvariantError("Optimality proof does not match the incumbent score.")
 
 
+def _check_candidate(
+    problem: SeatingInput,
+    result: SeatingResult | ReplanResult,
+    previous: tuple[Assignment, ...] | None,
+) -> None:
+    if isinstance(result, SeatingResult):
+        if previous is not None:
+            raise SeatingInvariantError("Replan response omitted relocation metadata.")
+        _check_result(problem, result)
+        return
+    if previous is None or result.relocation_solver_status == "MODEL_INVALID":
+        raise SeatingInvariantError("Invalid relocation model or missing accepted plan.")
+    _check_result(problem, result.seating, infeasibility_status=result.relocation_solver_status)
+    bound = result.relocation_lower_bound
+    if bound is not None and (type(bound) is not int or bound < 0):
+        raise SeatingInvariantError("Invalid relocation lower bound.")
+    assignments = result.seating.assignments
+    if assignments is None:
+        if result.comparison is not None or result.relocation_proven or result.relocation_solver_status in {"FEASIBLE", "OPTIMAL"}:
+            raise SeatingInvariantError("Relocation candidate or proof without assignments.")
+        return
+
+    from backend.optimization.verification import compare_assignments
+
+    comparison = compare_assignments(previous, assignments)
+    if comparison != result.comparison:
+        raise SeatingInvariantError("Relocation details differ from independent verification.")
+    if result.relocation_solver_status == "INFEASIBLE" or (bound is not None and bound > comparison.relocation_count):
+        raise SeatingInvariantError("Relocation proof contradicts a validated plan.")
+    if result.relocation_proven:
+        if bound != comparison.relocation_count:
+            raise SeatingInvariantError("Relocation proof does not match the independently counted moves.")
+        if result.relocation_solver_status == "NOT_RUN" and bound != 0:
+            from backend.optimization.replan import relocation_lower_bound
+
+            if relocation_lower_bound(problem, previous) != bound:
+                raise SeatingInvariantError("Unsupported positive relocation proof.")
+    elif (
+        result.relocation_solver_status == "OPTIMAL"
+        or result.seating.proven_optimal
+        or result.seating.solver_status != "NOT_RUN"
+    ):
+        raise SeatingInvariantError("Preference optimization requires a proven relocation minimum.")
+
+
 def _view_draft(draft: Draft) -> DraftView:
     data = draft.seating
     return DraftView(
         input_revision=draft.revision,
+        accepted_plan_version=draft.accepted_plan_version,
         guests=[
             GuestInput(guest_id=UUID(g.id), name=g.name, status="active" if g.active else "canceled",
                        group_id=UUID(g.group_id) if g.group_id is not None else None,
@@ -186,7 +248,7 @@ def _view_draft(draft: Draft) -> DraftView:
     )
 
 
-def _view_result(result: SeatingResult) -> ResultView:
+def _view_seating(result: SeatingResult) -> ResultView:
     score = result.preference
     return ResultView(
         status=result.status,
@@ -209,11 +271,69 @@ def _view_result(result: SeatingResult) -> ResultView:
     )
 
 
+def _view_result(result: SeatingResult | ReplanResult) -> ResultView | ReplanResultView:
+    if isinstance(result, SeatingResult):
+        return _view_seating(result)
+    body = _view_seating(result.seating).model_dump(exclude={"proof"})
+    comparison = result.comparison
+    return ReplanResultView(
+        **body,
+        proof=ReplanProofView(
+            optimality_proven=result.seating.proven_optimal, relocation_proven=result.relocation_proven,
+        ),
+        comparison=None if comparison is None else ComparisonView(
+            relocation_count=comparison.relocation_count,
+            moved=tuple(
+                MoveView(guest_id=UUID(item.guest_id), from_table_id=UUID(item.from_table_id), to_table_id=UUID(item.to_table_id))
+                for item in comparison.moved
+            ),
+            added=tuple(
+                AssignmentView(guest_id=UUID(item.guest_id), table_id=UUID(item.table_id)) for item in comparison.added
+            ),
+            cancelled=tuple(
+                AssignmentView(guest_id=UUID(item.guest_id), table_id=UUID(item.table_id)) for item in comparison.cancelled
+            ),
+        ),
+        relocation_solver_status=result.relocation_solver_status,
+        relocation_lower_bound=result.relocation_lower_bound,
+    )
+
+
 def _view_run(run: Run) -> RunView:
     return RunView(
-        run_id=run.id, input_revision=run.input_revision, state=run.state,
+        run_id=run.id, mode=run.mode, input_revision=run.input_revision,
+        base_plan_version=run.base_plan_version, state=run.state,
         result=_view_result(run.result) if run.result is not None else None,
     )
+
+
+def _view_plan(plan: Plan) -> PlanSummaryView:
+    return PlanSummaryView(
+        plan_version=plan.version, input_revision=plan.input_revision,
+        base_plan_version=plan.base_plan_version, run_id=plan.run_id,
+    )
+
+
+def _cursor_tag(owner: str, wedding_id: UUID) -> str:
+    return sha256(f"{owner}:{wedding_id}".encode("utf-8")).hexdigest()[:16]
+
+
+def _verify_acceptance(
+    problem: SeatingInput, run: Run, previous: tuple[Assignment, ...] | None,
+) -> None:
+    if run.result is None:
+        raise ApiError("invalid_candidate")
+    seating = run.result if isinstance(run.result, SeatingResult) else run.result.seating
+    if seating.assignments is None:
+        raise ApiError("invalid_candidate")
+    _check_candidate(problem, run.result, previous)
+    plan = Plan((run.base_plan_version or 0) + 1, run.input_revision, run.id, run.base_plan_version, run.result)
+    record = json.dumps({
+        **_view_plan(plan).model_dump(mode="json", by_alias=True),
+        **_view_result(plan.result).model_dump(mode="json", by_alias=True),
+    }, ensure_ascii=False, separators=(",", ":"))
+    if len(record.encode("utf-8")) > RUN_LIMIT:
+        raise SeatingInvariantError("Accepted plan record size exceeded.")
 
 
 def create_app(
@@ -222,12 +342,14 @@ def create_app(
     cloud_mode: bool | None = None,
     owner_resolver: Callable[[Request], str | None] | None = None,
     optimizer: Callable[[SeatingInput], SeatingResult] | None = None,
-    repository: MemoryRepository | None = None,
+    repository: Repository | None = None,
+    replanner: Callable[[SeatingInput, tuple[Assignment, ...]], ReplanResult] | None = None,
 ) -> FastAPI:
     """Build a local app. Cloud signals always override local authentication."""
     cloud = bool(cloud_mode) or _cloud_environment()
     local = local_auth and not cloud
     solve = optimizer if optimizer is not None else _production_optimizer
+    replan = replanner if replanner is not None else _production_replanner
     store = repository if repository is not None else MemoryRepository()
     app = FastAPI(
         title="ShaadiSync", version="0.1.0",
@@ -305,7 +427,9 @@ def create_app(
 
     @app.put("/v1/weddings/{wedding_id}/runs/{run_id}", status_code=201, response_model=RunView)
     def start_run(wedding_id: UUID, run_id: UUID, body: RunInput, response: Response, owner: Owner):
-        run, seating = store.claim_run(owner, wedding_id, run_id, body.input_revision)
+        run, seating = store.claim_run(
+            owner, wedding_id, run_id, body.input_revision, body.mode, body.base_plan_version,
+        )
         if seating is None:
             if run.state == "running":
                 response.status_code = 202
@@ -316,9 +440,15 @@ def create_app(
                 _check_run_state(run)
             return _view_run(run)
         try:
-            result = solve(seating)
-            _check_result(seating, result)
-            completed = Run(run.id, run.input_revision, run.lease_deadline, "complete", result)
+            previous = None
+            if run.base_plan_version is not None:
+                previous = plan_assignments(store.get_plan(owner, wedding_id, run.base_plan_version))
+            result = solve(seating) if previous is None else replan(seating, previous)
+            _check_candidate(seating, result, previous)
+            completed = Run(
+                run.id, run.input_revision, run.lease_deadline, "complete", result,
+                run.mode, run.base_plan_version, run.expires_at,
+            )
             if len(_view_run(completed).model_dump_json(by_alias=True).encode("utf-8")) > RUN_LIMIT:
                 raise SeatingInvariantError("Run record size exceeded.")
         except Exception:
@@ -331,6 +461,51 @@ def create_app(
     @app.get("/v1/weddings/{wedding_id}/runs/{run_id}", response_model=RunView)
     def get_run(wedding_id: UUID, run_id: UUID, owner: Owner):
         return _view_run(store.get_run(owner, wedding_id, run_id))
+
+    @app.post("/v1/weddings/{wedding_id}/plans", status_code=201, response_model=PlanSummaryView)
+    def accept_plan(
+        wedding_id: UUID, body: AcceptInput, response: Response, owner: Owner, key: IdempotencyKey,
+    ):
+        try:
+            plan, created = store.accept_plan(
+                owner, wedding_id, key, body.run_id, body.expected_input_revision,
+                body.expected_accepted_plan_version, _verify_acceptance,
+            )
+        except SeatingInvariantError:
+            raise ApiError("internal_error") from None
+        response.status_code = 201 if created else 200
+        return _view_plan(plan)
+
+    @app.get("/v1/weddings/{wedding_id}/plans", response_model=PlanListView)
+    def list_plans(
+        wedding_id: UUID, owner: Owner,
+        limit: Annotated[int, Query(ge=1, le=100)] = 25,
+        cursor: Annotated[str | None, Query(max_length=40)] = None,
+    ):
+        tag = _cursor_tag(owner, wedding_id)
+        after = 0
+        if cursor is not None:
+            match = re.fullmatch(r"([1-9][0-9]{0,17})\.([a-f0-9]{16})", cursor)
+            if match is None or match[2] != tag:
+                raise ApiError("invalid_cursor")
+            after = int(match[1])
+        result = store.list_plans(owner, wedding_id, after=after, limit=limit + 1)
+        items = tuple(_view_plan(plan) for plan in result[:limit])
+        upcoming = f"{items[-1].plan_version}.{tag}" if len(result) > limit else None
+        return PlanListView(plans=items, next_cursor=upcoming)
+
+    @app.get(
+        "/v1/weddings/{wedding_id}/plans/{version}",
+        response_model=ReplanPlanDetailView | PlanDetailView,
+    )
+    def get_plan(wedding_id: UUID, version: int, owner: Owner):
+        plan = store.get_plan(owner, wedding_id, version)
+        snapshot = store.get_input(owner, wedding_id, plan.input_revision)
+        view_type = ReplanPlanDetailView if isinstance(plan.result, ReplanResult) else PlanDetailView
+        return view_type(
+            **_view_plan(plan).model_dump(), **_view_result(plan.result).model_dump(),
+            input_snapshot=_view_draft(Draft(plan.input_revision, snapshot, plan.base_plan_version)),
+        )
 
     return app
 
