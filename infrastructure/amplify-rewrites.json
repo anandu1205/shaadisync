@@ -1,0 +1,7 @@
+[
+  {
+    "source": "</^[^.]+$/>",
+    "status": "200",
+    "target": "/index.html"
+  }
+]

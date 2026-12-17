@@ -12,15 +12,17 @@ from uuid import UUID, uuid4
 from fastapi import Depends, FastAPI, Header, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 
 from backend.api.contracts import (
     DRAFT_LIMIT, RUN_LIMIT, AcceptInput, AssignmentView, ComparisonView, DraftInput,
-    DraftView, GuestInput, LockInput, MoveView, PlanDetailView, PlanListView,
+    CsvPreview, DraftView, GuestInput, LockInput, MoveView, PlanDetailView, PlanListView,
     PlanSummaryView, PreferenceView, ProofView, ReplanPlanDetailView, ReplanProofView,
     ReplanResultView, ResultView, RunInput, RunView, TableInput, TimingsView, WeddingCreate,
-    WeddingView, ZoneInput,
+    WeddingListView, WeddingSummaryView, WeddingView, ZoneInput,
 )
+from backend.api.csv_preview import CSV_BYTES, CsvError, preview_csv
 from backend.domain.replanning import ReplanResult
 from backend.domain.seating import Assignment, SeatingInput, SeatingInvariantError, SeatingResult, SolverStatus
 from backend.persistence.local import Draft, MemoryRepository, Plan, Repository, RepositoryError, Run, plan_assignments
@@ -42,7 +44,7 @@ ERRORS = {
     "draft_too_large": (413, "The normalized draft exceeds 192 KiB."),
     "invalid_input": (422, "Request validation failed."),
     "invalid_candidate": (422, "Only a complete valid seating candidate can be accepted."),
-    "invalid_cursor": (400, "The plan history cursor is not valid for this wedding."),
+    "invalid_cursor": (400, "The cursor is not valid for this request."),
     "internal_error": (500, "The seating service could not complete this request."),
 }
 
@@ -341,6 +343,7 @@ def create_app(
     *,
     local_auth: bool = False,
     cloud_mode: bool | None = None,
+    gateway_client_id: str | None = None,
     owner_resolver: Callable[[Request], str | None] | None = None,
     optimizer: Callable[[SeatingInput], SeatingResult] | None = None,
     repository: Repository | None = None,
@@ -360,6 +363,17 @@ def create_app(
     app.add_middleware(RequestBoundary)
 
     def resolve_owner(request: Request) -> str:
+        if cloud and gateway_client_id:
+            event = request.scope.get("aws.event") or {}
+            context = event.get("requestContext") or {}
+            authorizer = context.get("authorizer") or {}
+            claims = (authorizer.get("jwt") or {}).get("claims") or {}
+            subject = claims.get("sub")
+            if (event.get("version") == "2.0" and context.get("apiId")
+                    and claims.get("token_use") == "access"
+                    and claims.get("client_id") == gateway_client_id
+                    and isinstance(subject, str) and SAFE_ID.fullmatch(subject)):
+                return subject
         if not local:
             raise ApiError("unauthenticated")
         if owner_resolver is not None:
@@ -403,6 +417,38 @@ def create_app(
         wedding_id, created = store.create_wedding(owner, key, body.name)
         response.status_code = 201 if created else 200
         return WeddingView(wedding_id=wedding_id)
+
+    @app.get("/v1/weddings", response_model=WeddingListView)
+    def list_weddings(owner: Owner, limit: Annotated[int, Query(ge=1, le=100)] = 25,
+                      cursor: Annotated[str | None, Query(max_length=40)] = None):
+        try:
+            rows = store.list_weddings(owner, after=UUID(cursor) if cursor is not None else None, limit=limit + 1)
+        except ValueError:
+            raise ApiError("invalid_cursor") from None
+        except RepositoryError as exc:
+            if exc.code == "not_found":
+                raise ApiError("invalid_cursor") from None
+            raise
+        return WeddingListView(weddings=tuple(WeddingSummaryView(
+            wedding_id=row.id, name=row.name, input_revision=row.input_revision,
+            accepted_plan_version=row.accepted_plan_version) for row in rows[:limit]),
+            next_cursor=rows[limit - 1].id if len(rows) > limit else None)
+
+    @app.post("/v1/weddings/{wedding_id}/imports/csv/preview", response_model=CsvPreview)
+    async def import_preview(wedding_id: UUID, request: Request, owner: Owner):
+        if request.headers.get("content-type", "").split(";", 1)[0].lower() != "text/csv":
+            raise ApiError("invalid_input")
+        raw = await request.body()
+        if len(raw) > CSV_BYTES:
+            raise ApiError("payload_too_large")
+        draft = await run_in_threadpool(store.get_draft, owner, wedding_id)
+        try:
+            return preview_csv(raw, draft.seating)
+        except CsvError as exc:
+            if str(exc) == "CSV exceeds 500 rows.":
+                raise ApiError("payload_too_large") from None
+            return _error("invalid_input", request.state.request_id,
+                          [{"path": ["csv"], "code": "invalid_csv", "message": str(exc)}])
 
     @app.get("/v1/weddings/{wedding_id}/draft", response_model=DraftView)
     def get_draft(wedding_id: UUID, response: Response, owner: Owner):

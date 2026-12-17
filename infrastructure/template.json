@@ -1,0 +1,514 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Transform": "AWS::Serverless-2016-10-31",
+  "Description": "ShaadiSync authenticated demo API and seating plan storage",
+  "Parameters": {
+    "ArtifactBucket": {
+      "Type": "String",
+      "Description": "Private artifact bucket in ap-southeast-2",
+      "AllowedPattern": "[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]"
+    },
+    "ArtifactKey": {
+      "Type": "String",
+      "Description": "Immutable Lambda ZIP object key with the measured SHA-256",
+      "AllowedPattern": "shaadisync/lambda/[0-9a-f]{64}\\.zip"
+    },
+    "FrontendOrigin": {
+      "Type": "String",
+      "Description": "Exact HTTPS Amplify origin with no trailing slash",
+      "AllowedPattern": "https://[a-z0-9.-]+\\.amplifyapp\\.com"
+    },
+    "CognitoDomainPrefix": {
+      "Type": "String",
+      "Description": "Available Cognito classic hosted sign-in domain prefix",
+      "AllowedPattern": "[a-z0-9][a-z0-9-]{1,61}[a-z0-9]"
+    }
+  },
+  "Resources": {
+    "WeddingTable": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "PK",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "SK",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "PK",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "SK",
+            "KeyType": "RANGE"
+          }
+        ],
+        "TimeToLiveSpecification": {
+          "AttributeName": "expiresAt",
+          "Enabled": true
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "ShaadiSync"
+          },
+          {
+            "Key": "Environment",
+            "Value": "demo"
+          },
+          {
+            "Key": "ManagedBy",
+            "Value": "cloudformation"
+          }
+        ]
+      }
+    },
+    "LambdaLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/${AWS::StackName}-api"
+        },
+        "RetentionInDays": 3
+      }
+    },
+    "GatewayLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/apigateway/${AWS::StackName}"
+        },
+        "RetentionInDays": 3
+      }
+    },
+    "ExecutionRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "Runtime",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "WeddingReads",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:Query"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "WeddingTable",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Sid": "WeddingTransactions",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:ConditionCheckItem",
+                    "dynamodb:PutItem",
+                    "dynamodb:UpdateItem"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "WeddingTable",
+                      "Arn"
+                    ]
+                  },
+                  "Condition": {
+                    "StringEquals": {
+                      "dynamodb:EnclosingOperation": "TransactWriteItems"
+                    }
+                  }
+                },
+                {
+                  "Sid": "FunctionLogStreams",
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${AWS::StackName}-api:log-stream:*"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "UserPool": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {
+        "UserPoolName": {
+          "Fn::Sub": "${AWS::StackName}-planners"
+        },
+        "UserPoolTier": "LITE",
+        "AdminCreateUserConfig": {
+          "AllowAdminCreateUserOnly": true
+        },
+        "UserPoolTags": {
+          "Project": "ShaadiSync",
+          "Environment": "demo",
+          "ManagedBy": "cloudformation"
+        }
+      }
+    },
+    "UserPoolClient": {
+      "Type": "AWS::Cognito::UserPoolClient",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "UserPool"
+        },
+        "ClientName": "ShaadiSync planner SPA",
+        "GenerateSecret": false,
+        "PreventUserExistenceErrors": "ENABLED",
+        "EnableTokenRevocation": true,
+        "ExplicitAuthFlows": [
+          "ALLOW_REFRESH_TOKEN_AUTH"
+        ],
+        "SupportedIdentityProviders": [
+          "COGNITO"
+        ],
+        "AllowedOAuthFlowsUserPoolClient": true,
+        "AllowedOAuthFlows": [
+          "code"
+        ],
+        "AllowedOAuthScopes": [
+          "openid"
+        ],
+        "CallbackURLs": [
+          {
+            "Fn::Sub": "${FrontendOrigin}/"
+          }
+        ],
+        "LogoutURLs": [
+          {
+            "Fn::Sub": "${FrontendOrigin}/"
+          }
+        ],
+        "AccessTokenValidity": 15,
+        "IdTokenValidity": 15,
+        "RefreshTokenValidity": 1,
+        "TokenValidityUnits": {
+          "AccessToken": "minutes",
+          "IdToken": "minutes",
+          "RefreshToken": "hours"
+        }
+      }
+    },
+    "UserPoolDomain": {
+      "Type": "AWS::Cognito::UserPoolDomain",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "UserPool"
+        },
+        "Domain": {
+          "Ref": "CognitoDomainPrefix"
+        },
+        "ManagedLoginVersion": 1
+      }
+    },
+    "PlannerApi": {
+      "Type": "AWS::Serverless::HttpApi",
+      "Properties": {
+        "StageName": "$default",
+        "DefinitionBody": {
+          "openapi": "3.0.1",
+          "info": {
+            "title": "ShaadiSync API",
+            "version": "1.0.0"
+          },
+          "paths": {}
+        },
+        "Auth": {
+          "DefaultAuthorizer": "PlannerJwt",
+          "Authorizers": {
+            "PlannerJwt": {
+              "IdentitySource": "$request.header.Authorization",
+              "JwtConfiguration": {
+                "issuer": {
+                  "Fn::Sub": "https://cognito-idp.${AWS::Region}.${AWS::URLSuffix}/${UserPool}"
+                },
+                "audience": [
+                  {
+                    "Ref": "UserPoolClient"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "CorsConfiguration": {
+          "AllowOrigins": [
+            {
+              "Ref": "FrontendOrigin"
+            }
+          ],
+          "AllowHeaders": [
+            "Authorization",
+            "Content-Type",
+            "If-Match",
+            "Idempotency-Key"
+          ],
+          "AllowMethods": [
+            "GET",
+            "POST",
+            "PUT",
+            "OPTIONS"
+          ],
+          "ExposeHeaders": [
+            "ETag",
+            "Location"
+          ],
+          "AllowCredentials": false,
+          "MaxAge": 300
+        },
+        "DefaultRouteSettings": {
+          "ThrottlingBurstLimit": 20,
+          "ThrottlingRateLimit": 10
+        },
+        "AccessLogSettings": {
+          "DestinationArn": {
+            "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:${GatewayLogGroup}"
+          },
+          "Format": "{\"requestId\":\"$context.requestId\",\"status\":\"$context.status\",\"route\":\"$context.routeKey\",\"latencyMs\":\"$context.responseLatency\",\"responseBytes\":\"$context.responseLength\"}"
+        },
+        "Tags": {
+          "Project": "ShaadiSync",
+          "Environment": "demo",
+          "ManagedBy": "cloudformation"
+        }
+      }
+    },
+    "PlannerFunction": {
+      "Type": "AWS::Serverless::Function",
+      "DependsOn": "LambdaLogGroup",
+      "Properties": {
+        "FunctionName": {
+          "Fn::Sub": "${AWS::StackName}-api"
+        },
+        "Runtime": "python3.13",
+        "Architectures": [
+          "x86_64"
+        ],
+        "Handler": "backend.lambda_handler.handler",
+        "MemorySize": 1769,
+        "Timeout": 20,
+        "Role": {
+          "Fn::GetAtt": [
+            "ExecutionRole",
+            "Arn"
+          ]
+        },
+        "CodeUri": {
+          "Bucket": {
+            "Ref": "ArtifactBucket"
+          },
+          "Key": {
+            "Ref": "ArtifactKey"
+          }
+        },
+        "Environment": {
+          "Variables": {
+            "SHAADISYNC_ENV": "cloud",
+            "SHAADISYNC_TABLE_NAME": {
+              "Ref": "WeddingTable"
+            },
+            "SHAADISYNC_COGNITO_CLIENT_ID": {
+              "Ref": "UserPoolClient"
+            },
+            "SHAADISYNC_COGNITO_ISSUER": {
+              "Fn::Sub": "https://cognito-idp.${AWS::Region}.${AWS::URLSuffix}/${UserPool}"
+            }
+          }
+        },
+        "Tags": {
+          "Project": "ShaadiSync",
+          "Environment": "demo",
+          "ManagedBy": "cloudformation"
+        },
+        "Events": {
+          "CreateWedding": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "PlannerApi"
+              },
+              "Method": "POST",
+              "Path": "/v1/weddings",
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 24000
+            }
+          },
+          "ListWeddings": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "PlannerApi"
+              },
+              "Method": "GET",
+              "Path": "/v1/weddings",
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 24000
+            }
+          },
+          "GetDraft": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "PlannerApi"
+              },
+              "Method": "GET",
+              "Path": "/v1/weddings/{wedding_id}/draft",
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 24000
+            }
+          },
+          "SaveDraft": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "PlannerApi"
+              },
+              "Method": "PUT",
+              "Path": "/v1/weddings/{wedding_id}/draft",
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 24000
+            }
+          },
+          "PreviewCsv": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "PlannerApi"
+              },
+              "Method": "POST",
+              "Path": "/v1/weddings/{wedding_id}/imports/csv/preview",
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 24000
+            }
+          },
+          "GenerateCandidate": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "PlannerApi"
+              },
+              "Method": "PUT",
+              "Path": "/v1/weddings/{wedding_id}/runs/{run_id}",
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 24000,
+              "RouteSettings": {
+                "ThrottlingRateLimit": 1,
+                "ThrottlingBurstLimit": 2
+              }
+            }
+          },
+          "GetRun": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "PlannerApi"
+              },
+              "Method": "GET",
+              "Path": "/v1/weddings/{wedding_id}/runs/{run_id}",
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 24000
+            }
+          },
+          "AcceptPlan": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "PlannerApi"
+              },
+              "Method": "POST",
+              "Path": "/v1/weddings/{wedding_id}/plans",
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 24000
+            }
+          },
+          "PlanHistory": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "PlannerApi"
+              },
+              "Method": "GET",
+              "Path": "/v1/weddings/{wedding_id}/plans",
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 24000
+            }
+          },
+          "GetPlan": {
+            "Type": "HttpApi",
+            "Properties": {
+              "ApiId": {
+                "Ref": "PlannerApi"
+              },
+              "Method": "GET",
+              "Path": "/v1/weddings/{wedding_id}/plans/{version}",
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 24000
+            }
+          }
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "ApiBaseUrl": {
+      "Value": {
+        "Fn::Sub": "https://${PlannerApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}"
+      }
+    },
+    "CognitoDomain": {
+      "Value": {
+        "Fn::Sub": "https://${CognitoDomainPrefix}.auth.${AWS::Region}.amazoncognito.com"
+      }
+    },
+    "CognitoClientId": {
+      "Value": {
+        "Ref": "UserPoolClient"
+      }
+    },
+    "CognitoIssuer": {
+      "Value": {
+        "Fn::Sub": "https://cognito-idp.${AWS::Region}.${AWS::URLSuffix}/${UserPool}"
+      }
+    },
+    "CognitoUserPoolId": {
+      "Value": {
+        "Ref": "UserPool"
+      }
+    },
+    "LambdaFunctionName": {
+      "Value": {
+        "Ref": "PlannerFunction"
+      }
+    }
+  }
+}

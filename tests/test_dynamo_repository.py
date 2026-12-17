@@ -52,6 +52,23 @@ def _wedding(sk):
     return {"PK": {"S": f"WEDDING#{WEDDING}"}, "SK": {"S": sk}}
 
 
+def test_dynamo_lists_weddings_in_owner_partition(stubbed):
+    repository, stub = stubbed
+    owner_key = _owner_head()
+    item = {**owner_key, "title": {"S": "Synthetic wedding"},
+            "revNum": {"N": "3"}, "planNum": {"N": "2"}}
+    stub.add_response("query", {"Items": [item]}, {
+        "TableName": TABLE_NAME, "ConsistentRead": True,
+        "KeyConditionExpression": "PK = :owner AND begins_with(SK, :prefix)",
+        "ExpressionAttributeValues": {":owner": owner_key["PK"], ":prefix": {"S": "WEDDING#"}},
+        "Limit": 2,
+    })
+    rows = repository.list_weddings(OWNER, after=None, limit=2)
+    assert [(row.id, row.name, row.input_revision, row.accepted_plan_version) for row in rows] == [
+        (WEDDING, "Synthetic wedding", 3, 2),
+    ]
+
+
 def test_snapshot_and_replan_record_round_trip():
     replan = ReplanResult(RESULT, "OPTIMAL", 0, True, RelocationComparison())
     run = Run(RUN, 3, NOW + 30, state="complete", result=replan, mode="replan",

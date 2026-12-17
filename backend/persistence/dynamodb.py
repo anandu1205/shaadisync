@@ -17,7 +17,7 @@ from backend.domain.seating import Assignment, SeatingInput, SeatingResult
 from backend.domain.replanning import ReplanResult
 
 from ._dynamo_codec import decode_input, decode_plan, decode_run, encode_input, encode_plan, encode_run
-from .local import Draft, Plan, RepositoryError, Run
+from .local import Draft, Plan, RepositoryError, Run, WeddingSummary
 
 LEASE_SECONDS = 30
 RECORD_TTL_SECONDS = 86400
@@ -145,6 +145,26 @@ class DynamoRepository:
         if receipt:
             return UUID(receipt["weddingId"]["S"]), False
         raise RepositoryError("storage_busy")
+
+    def list_weddings(self, owner: str, *, after: UUID | None, limit: int) -> tuple[WeddingSummary, ...]:
+        query = {"TableName": self._table, "ConsistentRead": True,
+                 "KeyConditionExpression": "PK = :owner AND begins_with(SK, :prefix)",
+                 "ExpressionAttributeValues": {":owner": _s(f"OWNER#{owner}"), ":prefix": _s("WEDDING#")}}
+        if after is not None:
+            self._head(owner, after)
+            query["ExclusiveStartKey"] = self._head_key(owner, after)
+        rows = []
+        try:
+            while len(rows) < limit:
+                page = self._client.query(**query, Limit=limit - len(rows))
+                rows.extend(page["Items"])
+                if not (cursor := page.get("LastEvaluatedKey")):
+                    break
+                query["ExclusiveStartKey"] = cursor
+        except (BotoCoreError, ClientError):
+            raise RepositoryError("internal_error") from None
+        return tuple(WeddingSummary(UUID(item["SK"]["S"].split("#", 1)[1]), item["title"]["S"],
+                                    _num(item, "revNum"), _num(item, "planNum") or None) for item in rows)
 
     def get_draft(self, owner: str, wedding_id: UUID) -> Draft:
         head = self._head(owner, wedding_id)

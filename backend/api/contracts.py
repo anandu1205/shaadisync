@@ -29,6 +29,16 @@ class WeddingView(WireModel):
     accepted_plan_version: None = None
 
 
+class WeddingSummaryView(WeddingView):
+    name: str
+    accepted_plan_version: int | None = None
+
+
+class WeddingListView(WireModel):
+    weddings: tuple[WeddingSummaryView, ...]
+    next_cursor: UUID | None = None
+
+
 class GuestInput(WireModel):
     guest_id: UUID
     name: Label
@@ -45,6 +55,17 @@ class GuestInput(WireModel):
             prefers_heat=self.prefers_heat, requires_access=self.requires_access,
             preferred_zone_id=str(self.preferred_zone_id) if self.preferred_zone_id is not None else None,
         )
+
+
+class CsvIssue(WireModel):
+    row: int
+    column: str
+    message: str
+
+
+class CsvPreview(WireModel):
+    guests: list[GuestInput]
+    issues: list[CsvIssue]
 
 
 class TableInput(WireModel):

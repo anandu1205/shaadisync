@@ -62,7 +62,16 @@ def plan_assignments(plan: Plan) -> tuple[Assignment, ...]:
     return seating.assignments
 
 
+@dataclass(frozen=True, slots=True)
+class WeddingSummary:
+    id: UUID
+    name: str
+    input_revision: int
+    accepted_plan_version: int | None
+
+
 class Repository(Protocol):
+    def list_weddings(self, owner: str, *, after: UUID | None, limit: int) -> tuple[WeddingSummary, ...]: ...
     def create_wedding(self, owner: str, key: UUID, name: str) -> tuple[UUID, bool]: ...
     def get_draft(self, owner: str, wedding_id: UUID) -> Draft: ...
     def get_input(self, owner: str, wedding_id: UUID, revision: int) -> SeatingInput: ...
@@ -87,6 +96,7 @@ class Repository(Protocol):
 
 @dataclass(slots=True)
 class _Wedding:
+    name: str
     inputs: dict[int, SeatingInput] = field(default_factory=lambda: {1: SeatingInput((), (), ())})
     draft_revision: int = 1
     draft_receipts: dict[UUID, tuple[float, int, Draft]] = field(default_factory=dict)
@@ -119,9 +129,18 @@ class MemoryRepository:
                     raise RepositoryError("idempotency_conflict")
                 return receipt[2], False
             wedding_id = uuid4()
-            self._weddings[owner, wedding_id] = _Wedding()
+            self._weddings[owner, wedding_id] = _Wedding(name)
             self._create_receipts[owner, key] = (now + RECORD_TTL_SECONDS, name, wedding_id)
             return wedding_id, True
+
+    def list_weddings(self, owner: str, *, after: UUID | None, limit: int) -> tuple[WeddingSummary, ...]:
+        with self._lock:
+            if after is not None:
+                self._get_wedding(owner, after)
+            rows = sorted((key, wedding) for (subject, key), wedding in self._weddings.items()
+                          if subject == owner and (after is None or key > after))
+            return tuple(WeddingSummary(key, item.name, item.draft_revision, item.accepted_plan_version)
+                         for key, item in rows[:limit])
 
     def get_draft(self, owner: str, wedding_id: UUID) -> Draft:
         with self._lock:
