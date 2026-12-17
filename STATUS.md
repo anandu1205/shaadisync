@@ -2,11 +2,9 @@
 
 | Milestone | Status |
 |---|---|
-| 0–1 | Environment readiness and project selection complete |
-| 2 | Approved production architecture frozen in docs/architecture.md |
-| 3 | Approved public repository and supervised agent workflow |
-| 4A | Local initial-seating slice implemented and verified. Awaiting human review |
-| 4B | Awaiting separate approval. Production replanning and plan acceptance have not begun |
-| AWS deployment | Separate approval and hybrid-runtime verification required |
+| 0–3 | Complete. Approved architecture is frozen |
+| 4A | Approved at ec36e83b06094dcf9484ba56b19f82a948905e34 |
+| 4B | Implemented and locally verified. Awaiting human approval |
+| 4C and AWS | Separate approval required |
 
-The [4A verification record](docs/progress/milestone-4a.md) contains tests, actual HTTP smoke results and benchmark measurements with the zone objective. The [project brief](PROJECT_BRIEF.md), [frozen architecture](docs/architecture.md) and [testing strategy](docs/testing-strategy.md) continue to govern subsequent work.
+[Milestone 4B evidence](docs/progress/milestone-4b.md) records the real HTTP acceptance flow, full regression suite, offline DynamoDB checks and current zone-objective benchmark. Live AWS behavior and hosted Cognito wiring remain unverified.

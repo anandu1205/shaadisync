@@ -1,0 +1,48 @@
+{
+  "transport": "HTTP loopback through Uvicorn and FastAPI",
+  "http": {
+    "create": 201,
+    "first_draft_get": 200,
+    "first_draft": 200,
+    "initial_solve": 201,
+    "initial_solve_get": 200,
+    "accept_v1": 201,
+    "get_v1": 200,
+    "edited_draft_get": 200,
+    "edited_draft": 200,
+    "replan": 201,
+    "replan_get": 200,
+    "accept_v2": 201,
+    "get_v2": 200,
+    "get_v1_again": 200,
+    "infeasible_draft_get": 200,
+    "infeasible_draft": 200,
+    "infeasible_replan": 201,
+    "infeasible_replan_get": 200,
+    "reject_infeasible_acceptance": 422,
+    "preserved_v2": 200,
+    "current_draft": 200
+  },
+  "initial": {
+    "status": "OPTIMAL",
+    "penalty": 0,
+    "hard_violations": 0
+  },
+  "replan": {
+    "status": "OPTIMAL",
+    "relocation_solver_status": "NOT_RUN",
+    "minimum_moves": 1,
+    "bound": 1,
+    "relocation_proven": true,
+    "added": 1,
+    "cancelled": 0,
+    "penalty": 0,
+    "hard_violations": 0
+  },
+  "accepted_versions": [
+    1,
+    2
+  ],
+  "historical_inputs_immutable": true,
+  "infeasible_edit_preserved_version": 2
+}

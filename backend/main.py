@@ -34,6 +34,7 @@ ERRORS = {
     "idempotency_conflict": (409, "This request key already represents different input."),
     "stale_revision": (409, "The draft revision has changed."),
     "run_in_progress": (409, "Another run is active for this wedding."),
+    "storage_busy": (503, "Storage is temporarily busy. Retry with the same request key."),
     "run_expired": (409, "The run lease has expired."),
     "precondition_required": (428, "If-Match is required."),
     "invalid_precondition": (400, "If-Match must contain the quoted draft revision."),
