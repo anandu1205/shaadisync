@@ -121,18 +121,43 @@ class DraftInput(WireModel):
 
 class DraftView(DraftInput):
     input_revision: int
-    accepted_plan_version: None = None
+    accepted_plan_version: int | None = None
 
 
 class RunInput(WireModel):
-    mode: Literal["initial"]
+    mode: Literal["initial", "replan"]
     input_revision: Annotated[StrictInt, Field(ge=1)]
-    base_plan_version: None
+    base_plan_version: Annotated[StrictInt, Field(ge=1)] | None
+
+    @model_validator(mode="after")
+    def check_base(self) -> "RunInput":
+        if (self.mode == "initial") != (self.base_plan_version is None):
+            raise ValueError("Initial runs require a null base, and replans require a plan version.")
+        return self
+
+
+class AcceptInput(WireModel):
+    run_id: UUID
+    expected_input_revision: Annotated[StrictInt, Field(ge=1)]
+    expected_accepted_plan_version: Annotated[StrictInt, Field(ge=1)] | None
 
 
 class AssignmentView(WireModel):
     guest_id: UUID
     table_id: UUID
+
+
+class MoveView(WireModel):
+    guest_id: UUID
+    from_table_id: UUID
+    to_table_id: UUID
+
+
+class ComparisonView(WireModel):
+    relocation_count: int
+    moved: tuple[MoveView, ...]
+    added: tuple[AssignmentView, ...]
+    cancelled: tuple[AssignmentView, ...]
 
 
 class PreferenceView(WireModel):
@@ -144,6 +169,10 @@ class PreferenceView(WireModel):
 
 class ProofView(WireModel):
     optimality_proven: bool
+
+
+class ReplanProofView(ProofView):
+    relocation_proven: bool
 
 
 class TimingsView(WireModel):
@@ -164,10 +193,37 @@ class ResultView(WireModel):
     timings: TimingsView
 
 
+class ReplanResultView(ResultView):
+    proof: ReplanProofView
+    comparison: ComparisonView | None
+    relocation_solver_status: SolverStatus
+    relocation_lower_bound: int | None
+
+
 class RunView(WireModel):
     run_id: UUID
-    mode: Literal["initial"] = "initial"
+    mode: Literal["initial", "replan"] = "initial"
     input_revision: int
-    base_plan_version: None = None
+    base_plan_version: int | None = None
     state: Literal["running", "complete", "stale", "expired", "internal-error"]
-    result: ResultView | None = None
+    result: ReplanResultView | ResultView | None = None
+
+
+class PlanSummaryView(WireModel):
+    plan_version: int
+    input_revision: int
+    run_id: UUID
+    base_plan_version: int | None
+
+
+class PlanDetailView(ResultView, PlanSummaryView):
+    input_snapshot: DraftView
+
+
+class ReplanPlanDetailView(ReplanResultView, PlanSummaryView):
+    input_snapshot: DraftView
+
+
+class PlanListView(WireModel):
+    plans: tuple[PlanSummaryView, ...]
+    next_cursor: str | None
