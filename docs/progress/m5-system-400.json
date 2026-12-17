@@ -1,0 +1,58 @@
+{
+  "fixture": "f3-400-1712-known_feasible.json",
+  "guestCount": 400,
+  "tables": 40,
+  "workerCount": 1,
+  "initial": {
+    "seatingStatus": "FEASIBLE",
+    "solverStatus": "FEASIBLE",
+    "source": "heuristic",
+    "proof": {
+      "optimalityProven": false
+    },
+    "preference": {
+      "missedHeat": 23,
+      "familyFragments": 53,
+      "missedZones": 49,
+      "total": 178
+    },
+    "preferenceBound": -135,
+    "timings": {
+      "firstCandidateSeconds": 0.022614700021222234,
+      "totalSeconds": 2.6062864999985322,
+      "solverSeconds": 2.00541169999633
+    },
+    "clientSeconds": 3.5508707999999998,
+    "independentHardConstraintViolations": 0
+  },
+  "replan": {
+    "seatingStatus": "OPTIMAL",
+    "solverStatus": "OPTIMAL",
+    "relocationSolverStatus": "NOT_RUN",
+    "source": "heuristic",
+    "proof": {
+      "optimalityProven": true,
+      "relocationProven": true
+    },
+    "preference": {
+      "missedHeat": 23,
+      "familyFragments": 54,
+      "missedZones": 48,
+      "total": 179
+    },
+    "preferenceBound": 179,
+    "relocations": 1,
+    "relocationBound": 1,
+    "timings": {
+      "firstCandidateSeconds": 0.002145000034943223,
+      "totalSeconds": 1.1144993000198156,
+      "solverSeconds": 0.5067901000147685
+    },
+    "clientSeconds": 1.2047143999999999,
+    "independentHardConstraintViolations": 0
+  },
+  "acceptedVersions": [
+    1,
+    2
+  ]
+}

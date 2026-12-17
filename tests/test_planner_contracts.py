@@ -61,6 +61,60 @@ def test_csv_preview_reports_rows_and_never_mutates_draft():
         assert before.headers["etag"] == after.headers["etag"]
 
 
+def test_csv_quoted_utf8_duplicate_id_and_exact_row_limit():
+    with TestClient(create_app(local_auth=True)) as client:
+        root = "/v1/weddings/" + create(client)
+        existing = str(uuid4())
+        saved = client.put(root + "/draft", headers={"Idempotency-Key": str(uuid4()), "If-Match": '"1"'},
+                           json={"guests": [{"guestId": existing, "name": "Synthetic"}], "zones": [], "tables": []})
+        assert saved.status_code == 200
+        csv_url = root + "/imports/csv/preview"
+        data = (
+            f'\ufeffguest_id,name,status\r\n{existing},"Synthetic É, ""quoted""\nGuest",active\r\n'
+            f'{existing},Duplicate,canceled\r\n'
+        ).encode("utf-8")
+        response = client.post(csv_url, content=data, headers={"Content-Type": "text/csv"})
+        assert response.status_code == 200
+        preview = response.json()
+        assert preview["guests"][0]["guestId"] == existing
+        assert preview["guests"][0]["name"] == 'Synthetic É, "quoted"\nGuest'
+        assert [(issue["row"], issue["column"]) for issue in preview["issues"]] == [(4, "guest_id")]
+
+        # Padding the quoted name exercises the raw byte limit and still normalizes to a short name.
+        header = b"name\n"
+        regular = b"Synthetic\n" * 499
+        name = b'"Synthetic'
+        ending = b'"\n'
+        padding = 128 * 1024 - len(header + regular + name + ending)
+        maximum = header + regular + name + b" " * padding + ending
+        response = client.post(csv_url, content=maximum, headers={"Content-Type": "text/csv"})
+        assert response.status_code == 200
+        assert len(response.json()["guests"]) == 500
+        assert response.json()["issues"] == []
+        assert client.post(csv_url, content=maximum + b" ", headers={"Content-Type": "text/csv"}).status_code == 413
+        assert client.get(root + "/draft").json() == saved.json()
+
+
+def test_draft_guest_limits_at_400_active_and_500_records():
+    with TestClient(create_app(local_auth=True)) as client:
+        root = "/v1/weddings/" + create(client)
+        guests = [{"guestId": str(uuid4()), "name": f"Synthetic {index}",
+                   "status": "active" if index < 400 else "canceled"} for index in range(500)]
+
+        def replace_draft(records, etag):
+            return client.put(root + "/draft", json={"guests": records, "zones": [], "tables": []},
+                              headers={"Idempotency-Key": str(uuid4()), "If-Match": etag})
+
+        accepted = replace_draft(guests, '"1"')
+        assert accepted.status_code == 200
+        etag = accepted.headers["etag"]
+        over_active = [*guests[:400], {**guests[400], "status": "active"}, *guests[401:]]
+        over_total = [*guests, {"guestId": str(uuid4()), "name": "Extra synthetic", "status": "canceled"}]
+        assert replace_draft(over_active, etag).status_code == 422
+        assert replace_draft(over_total, etag).status_code == 422
+        assert client.get(root + "/draft").headers["etag"] == etag
+
+
 def test_cloud_owner_comes_only_from_access_token_claims_in_gateway_scope():
     api = create_app(local_auth=True, cloud_mode=True, gateway_client_id="synthetic-client",
                      owner_resolver=lambda _: "bypass")
