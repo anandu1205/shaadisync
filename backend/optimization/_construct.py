@@ -10,7 +10,10 @@ from ._problem import Prepared, members, seat_penalty
 
 
 def construct(
-    prepared: Prepared, randomizer: Random, deadline: float
+    prepared: Prepared,
+    randomizer: Random,
+    deadline: float,
+    old_positions: dict[int, int] | None = None,
 ) -> tuple[Assignment, ...] | None:
     guests, tables = prepared.guests, prepared.tables
     remaining = [table.capacity for table in tables]
@@ -45,6 +48,20 @@ def construct(
 
     for guest, table in prepared.locks.items():
         place(guest, table)
+    if old_positions:
+        for guest in sorted(
+            old_positions, key=lambda index: (not guests[index].requires_access, -degrees[index], index)
+        ):
+            if monotonic() >= deadline:
+                return None
+            if guest not in unassigned:
+                continue
+            table = old_positions[guest]
+            if not (prepared.eligible[guest] & available & ~blocked[guest] & (1 << table)):
+                continue
+            if tables[table].accessible and not guests[guest].requires_access and accessible_left <= accessible_need:
+                continue
+            place(guest, table)
     while unassigned:
         if monotonic() >= deadline or accessible_left < accessible_need:
             return None
@@ -69,14 +86,15 @@ def construct(
         seated = family_counts[family]
         guest = guests[best]
 
-        def rank(table: int) -> tuple[float, float]:
+        def rank(table: int) -> tuple[bool, float, float]:
             exact_cost = seat_penalty(guest, tables[table]) + 2 * bool(seated and table not in seated)
             shortfall = max(0, family_remaining[family] - remaining[table])
             scarce_access = (
                 0.55 * accessible_need / accessible_left
                 if accessible_left and tables[table].accessible and not guest.requires_access else 0
             )
-            return exact_cost + fit_weight * shortfall + scarce_access - 0.1 * seated[table], table_ties[table]
+            moves_guest = old_positions is not None and best in old_positions and table != old_positions[best]
+            return moves_guest, exact_cost + fit_weight * shortfall + scarce_access - 0.1 * seated[table], table_ties[table]
 
         place(best, min(members(mask), key=rank))
 
