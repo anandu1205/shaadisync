@@ -1,0 +1,45 @@
+{
+  "case": {
+    "accessible": [],
+    "capacities": [
+      2,
+      2
+    ],
+    "changes": {},
+    "elderly": [
+      0
+    ],
+    "families": [
+      [
+        0,
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "guests": [
+      0,
+      2,
+      3
+    ],
+    "heated": [
+      1
+    ],
+    "locked": {},
+    "name": "small_mixed_tradeoff",
+    "previous": {
+      "0": 0,
+      "1": 0,
+      "2": 1
+    },
+    "required": [],
+    "seed": 1712,
+    "separation": []
+  },
+  "enumerated_valid_plans": 6,
+  "expected_lexicographic_objective": [
+    0,
+    1
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "fallback_candidates_replayed": 16,
+  "forced_timeout": {
+    "end_to_end_s": 1.1131255999789573,
+    "returned_penalty": 133,
+    "returned_source": "heuristic_fallback",
+    "returned_validation": {
+      "cold_elderly": 29,
+      "extra_family_tables": 52,
+      "penalty": 133,
+      "violations": {
+        "accessibility": 0,
+        "capacity": 0,
+        "duplicate_guests": 0,
+        "locked": 0,
+        "missing_guests": 0,
+        "separation": 0,
+        "unknown_guests": 0,
+        "unknown_tables": 0
+      }
+    },
+    "solver_status": "UNKNOWN"
+  },
+  "groups": {
+    "f3-1712": {
+      "constructive": {
+        "best_bound": [
+          -119.0,
+          -95.0
+        ],
+        "best_constructive_penalty": [
+          273,
+          283
+        ],
+        "best_seed_penalty": [
+          273,
+          283
+        ],
+        "constructive_attempts": 16,
+        "constructive_successes": 16,
+        "end_to_end_s": [
+          9.4452,
+          9.4783
+        ],
+        "first_solver_valid_s": [
+          2.9195,
+          2.9369
+        ],
+        "first_valid_s": [
+          0.0404,
+          0.052
+        ],
+        "heuristic_s": [
+          0.3108,
+          0.3261
+        ],
+        "polish_s": null,
+        "returned": 2,
+        "returned_penalty": [
+          273,
+          283
+        ],
+        "solver_s": [
+          8.2564,
+          8.3223
+        ],
+        "solver_status": {
+          "FEASIBLE": 2
+        },
+        "sources": {
+          "solver_valid_incumbent": 2
+        }
+      },
+      "polished": {
+        "best_bound": [
+          -101.0,
+          -95.0
+        ],
+        "best_constructive_penalty": [
+          273,
+          283
+        ],
+        "best_seed_penalty": [
+          133,
+          136
+        ],
+        "constructive_attempts": 16,
+        "constructive_successes": 16,
+        "end_to_end_s": [
+          9.4222,
+          9.4814
+        ],
+        "first_solver_valid_s": [
+          2.2592,
+          2.3592
+        ],
+        "first_valid_s": [
+          0.048,
+          0.0542
+        ],
+        "heuristic_s": [
+          0.3199,
+          0.3757
+        ],
+        "polish_s": [
+          0.0289,
+          0.0334
+        ],
+        "returned": 2,
+        "returned_penalty": [
+          133,
+          136
+        ],
+        "solver_s": [
+          8.346,
+          8.5376
+        ],
+        "solver_status": {
+          "FEASIBLE": 2
+        },
+        "sources": {
+          "solver_valid_incumbent": 2
+        }
+      },
+      "unseeded": {
+        "best_bound": [
+          -141.0,
+          -141.0
+        ],
+        "best_constructive_penalty": null,
+        "best_seed_penalty": null,
+        "constructive_attempts": 0,
+        "constructive_successes": 0,
+        "end_to_end_s": [
+          9.4078,
+          9.4484
+        ],
+        "first_solver_valid_s": null,
+        "first_valid_s": null,
+        "heuristic_s": null,
+        "polish_s": null,
+        "returned": 0,
+        "returned_penalty": null,
+        "solver_s": [
+          8.9079,
+          8.9737
+        ],
+        "solver_status": {
+          "UNKNOWN": 2
+        },
+        "sources": {
+          "no_plan": 2
+        }
+      }
+    },
+    "f3-1812": {
+      "constructive": {
+        "best_bound": [
+          -139.0,
+          -128.0
+        ],
+        "best_constructive_penalty": [
+          271,
+          277
+        ],
+        "best_seed_penalty": [
+          271,
+          277
+        ],
+        "constructive_attempts": 16,
+        "constructive_successes": 16,
+        "end_to_end_s": [
+          9.4327,
+          9.4479
+        ],
+        "first_solver_valid_s": [
+          2.7717,
+          3.1321
+        ],
+        "first_valid_s": [
+          0.0478,
+          0.0522
+        ],
+        "heuristic_s": [
+          0.3201,
+          0.3286
+        ],
+        "polish_s": null,
+        "returned": 2,
+        "returned_penalty": [
+          271,
+          277
+        ],
+        "solver_s": [
+          8.2443,
+          8.2554
+        ],
+        "solver_status": {
+          "FEASIBLE": 2
+        },
+        "sources": {
+          "solver_valid_incumbent": 2
+        }
+      },
+      "polished": {
+        "best_bound": [
+          -128.0,
+          -128.0
+        ],
+        "best_constructive_penalty": [
+          271,
+          277
+        ],
+        "best_seed_penalty": [
+          121,
+          131
+        ],
+        "constructive_attempts": 16,
+        "constructive_successes": 16,
+        "end_to_end_s": [
+          9.4407,
+          9.4427
+        ],
+        "first_solver_valid_s": [
+          2.326,
+          3.1873
+        ],
+        "first_valid_s": [
+          0.0412,
+          0.0452
+        ],
+        "heuristic_s": [
+          0.3185,
+          0.3499
+        ],
+        "polish_s": [
+          0.0324,
+          0.037
+        ],
+        "returned": 2,
+        "returned_penalty": [
+          121,
+          131
+        ],
+        "solver_s": [
+          8.2072,
+          8.5233
+        ],
+        "solver_status": {
+          "FEASIBLE": 2
+        },
+        "sources": {
+          "solver_valid_incumbent": 2
+        }
+      },
+      "unseeded": {
+        "best_bound": [
+          -151.0,
+          -134.0
+        ],
+        "best_constructive_penalty": null,
+        "best_seed_penalty": null,
+        "constructive_attempts": 0,
+        "constructive_successes": 0,
+        "end_to_end_s": [
+          9.4267,
+          9.4384
+        ],
+        "first_solver_valid_s": [
+          9.2889,
+          9.3738
+        ],
+        "first_valid_s": [
+          9.2889,
+          9.3738
+        ],
+        "heuristic_s": null,
+        "polish_s": null,
+        "returned": 2,
+        "returned_penalty": [
+          463,
+          463
+        ],
+        "solver_s": [
+          8.8492,
+          8.8683
+        ],
+        "solver_status": {
+          "FEASIBLE": 2
+        },
+        "sources": {
+          "solver_valid_incumbent": 2
+        }
+      }
+    },
+    "f3-1912": {
+      "constructive": {
+        "best_bound": [
+          -143.0,
+          -113.0
+        ],
+        "best_constructive_penalty": [
+          277,
+          291
+        ],
+        "best_seed_penalty": [
+          277,
+          291
+        ],
+        "constructive_attempts": 16,
+        "constructive_successes": 16,
+        "end_to_end_s": [
+          9.4136,
+          9.4435
+        ],
+        "first_solver_valid_s": [
+          3.4801,
+          3.4801
+        ],
+        "first_valid_s": [
+          0.0327,
+          0.0471
+        ],
+        "heuristic_s": [
+          0.2477,
+          0.3379
+        ],
+        "polish_s": null,
+        "returned": 2,
+        "returned_penalty": [
+          277,
+          291
+        ],
+        "solver_s": [
+          8.243,
+          8.2809
+        ],
+        "solver_status": {
+          "FEASIBLE": 1,
+          "UNKNOWN": 1
+        },
+        "sources": {
+          "heuristic_fallback": 1,
+          "solver_valid_incumbent": 1
+        }
+      },
+      "polished": {
+        "best_bound": [
+          -141.0,
+          -113.0
+        ],
+        "best_constructive_penalty": [
+          277,
+          291
+        ],
+        "best_seed_penalty": [
+          121,
+          129
+        ],
+        "constructive_attempts": 16,
+        "constructive_successes": 16,
+        "end_to_end_s": [
+          9.4113,
+          9.4559
+        ],
+        "first_solver_valid_s": [
+          3.6331,
+          3.6331
+        ],
+        "first_valid_s": [
+          0.0404,
+          0.0553
+        ],
+        "heuristic_s": [
+          0.3593,
+          0.3595
+        ],
+        "polish_s": [
+          0.0463,
+          0.0513
+        ],
+        "returned": 2,
+        "returned_penalty": [
+          121,
+          129
+        ],
+        "solver_s": [
+          8.2285,
+          8.2324
+        ],
+        "solver_status": {
+          "FEASIBLE": 1,
+          "UNKNOWN": 1
+        },
+        "sources": {
+          "heuristic_fallback": 1,
+          "solver_valid_incumbent": 1
+        }
+      },
+      "unseeded": {
+        "best_bound": [
+          -159.0,
+          -159.0
+        ],
+        "best_constructive_penalty": null,
+        "best_seed_penalty": null,
+        "constructive_attempts": 0,
+        "constructive_successes": 0,
+        "end_to_end_s": [
+          9.4087,
+          9.4136
+        ],
+        "first_solver_valid_s": null,
+        "first_valid_s": null,
+        "heuristic_s": null,
+        "polish_s": null,
+        "returned": 0,
+        "returned_penalty": null,
+        "solver_s": [
+          8.9029,
+          8.9031
+        ],
+        "solver_status": {
+          "UNKNOWN": 2
+        },
+        "sources": {
+          "no_plan": 2
+        }
+      }
+    },
+    "tight-2012": {
+      "constructive": {
+        "best_bound": [
+          6.0,
+          7.0
+        ],
+        "best_constructive_penalty": [
+          304,
+          307
+        ],
+        "best_seed_penalty": [
+          304,
+          307
+        ],
+        "constructive_attempts": 16,
+        "constructive_successes": 16,
+        "end_to_end_s": [
+          9.4274,
+          9.4288
+        ],
+        "first_solver_valid_s": [
+          2.1388,
+          2.2655
+        ],
+        "first_valid_s": [
+          0.0351,
+          0.0474
+        ],
+        "heuristic_s": [
+          0.2458,
+          0.2991
+        ],
+        "polish_s": null,
+        "returned": 2,
+        "returned_penalty": [
+          302,
+          307
+        ],
+        "solver_s": [
+          8.3733,
+          8.5691
+        ],
+        "solver_status": {
+          "FEASIBLE": 2
+        },
+        "sources": {
+          "solver_valid_incumbent": 2
+        }
+      },
+      "polished": {
+        "best_bound": [
+          7.0,
+          7.0
+        ],
+        "best_constructive_penalty": [
+          304,
+          307
+        ],
+        "best_seed_penalty": [
+          180,
+          187
+        ],
+        "constructive_attempts": 16,
+        "constructive_successes": 16,
+        "end_to_end_s": [
+          9.4367,
+          9.4516
+        ],
+        "first_solver_valid_s": [
+          2.2368,
+          2.4258
+        ],
+        "first_valid_s": [
+          0.0431,
+          0.058
+        ],
+        "heuristic_s": [
+          0.33,
+          0.3774
+        ],
+        "polish_s": [
+          0.029,
+          0.0336
+        ],
+        "returned": 2,
+        "returned_penalty": [
+          180,
+          187
+        ],
+        "solver_s": [
+          8.2803,
+          8.4425
+        ],
+        "solver_status": {
+          "FEASIBLE": 2
+        },
+        "sources": {
+          "solver_valid_incumbent": 2
+        }
+      },
+      "unseeded": {
+        "best_bound": [
+          7.0,
+          7.0
+        ],
+        "best_constructive_penalty": null,
+        "best_seed_penalty": null,
+        "constructive_attempts": 0,
+        "constructive_successes": 0,
+        "end_to_end_s": [
+          9.4293,
+          9.442
+        ],
+        "first_solver_valid_s": [
+          6.0626,
+          6.2226
+        ],
+        "first_valid_s": [
+          6.0626,
+          6.2226
+        ],
+        "heuristic_s": null,
+        "polish_s": null,
+        "returned": 2,
+        "returned_penalty": [
+          230,
+          230
+        ],
+        "solver_s": [
+          8.9354,
+          8.9822
+        ],
+        "solver_status": {
+          "FEASIBLE": 2
+        },
+        "sources": {
+          "solver_valid_incumbent": 2
+        }
+      }
+    }
+  },
+  "returned_plans_replayed": 20
+}

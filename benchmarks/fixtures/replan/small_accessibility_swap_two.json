@@ -1,0 +1,42 @@
+{
+  "case": {
+    "accessible": [
+      1
+    ],
+    "capacities": [
+      1,
+      1
+    ],
+    "changes": {},
+    "elderly": [],
+    "families": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    "guests": [
+      0,
+      1
+    ],
+    "heated": [],
+    "locked": {},
+    "name": "small_accessibility_swap_two",
+    "previous": {
+      "0": 0,
+      "1": 1
+    },
+    "required": [
+      0
+    ],
+    "seed": 1712,
+    "separation": []
+  },
+  "enumerated_valid_plans": 1,
+  "expected_lexicographic_objective": [
+    2,
+    0
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "addition": "Three valid one-move replans; the Lambda relocation bound was 0 and one-move minimality was unproven",
+  "disposition": "Conditionally approved for AWS deployment feasibility and functional replanning",
+  "gate": "F6",
+  "independent_cleanup": {
+    "lambda_absent": true,
+    "logs_absent": true,
+    "method": "separate read-only API checks after focused experiment cleanup",
+    "outstanding_resources": [],
+    "role_absent": true,
+    "s3_absent": true
+  },
+  "initial_optimization": "All three trials returned UNKNOWN after the solver budget; no seating arrangement returned",
+  "memory_mb": 1769,
+  "peak_memory_mb": 244,
+  "region": "ap-southeast-2",
+  "solver_workers": 1,
+  "table_closure": "Three valid replans with a proven eight-move minimum and optimal preference penalty of 88",
+  "validation": "Zero hard-constraint violations across the six returned replans"
+}

@@ -1,0 +1,16 @@
+{
+  "aggregate_relocation_reduction_percent": {
+    "200_guests": 98.42,
+    "400_guests": 98.5
+  },
+  "assessment": "Approved for local minimum-disruption replanning feasibility",
+  "feasible_replans": 24,
+  "feasible_trials_with_proven_minimum": 24,
+  "gate": "F4",
+  "hard_constraint_violations": 0,
+  "hardware_scope": "Windows local benchmark; Lambda execution unverified",
+  "maximum_replan_seconds": 4.66,
+  "median_400_guest_replan_seconds": 1.67,
+  "preference_optima_proven": 23,
+  "returned_plans_independently_validated": 58
+}

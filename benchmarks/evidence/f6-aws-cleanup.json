@@ -1,0 +1,8 @@
+{
+  "lambda_absent": true,
+  "logs_absent": true,
+  "method": "separate read-only API checks after focused experiment cleanup",
+  "outstanding_resources": [],
+  "role_absent": true,
+  "s3_absent": true
+}

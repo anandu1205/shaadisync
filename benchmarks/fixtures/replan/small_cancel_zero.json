@@ -1,0 +1,39 @@
+{
+  "case": {
+    "accessible": [],
+    "capacities": [
+      2,
+      1
+    ],
+    "changes": {},
+    "elderly": [],
+    "families": [
+      [
+        0
+      ],
+      [
+        2
+      ]
+    ],
+    "guests": [
+      0,
+      2
+    ],
+    "heated": [],
+    "locked": {},
+    "name": "small_cancel_zero",
+    "previous": {
+      "0": 0,
+      "1": 0,
+      "2": 1
+    },
+    "required": [],
+    "seed": 1712,
+    "separation": []
+  },
+  "enumerated_valid_plans": 3,
+  "expected_lexicographic_objective": [
+    0,
+    0
+  ]
+}

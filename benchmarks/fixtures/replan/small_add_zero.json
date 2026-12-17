@@ -1,0 +1,42 @@
+{
+  "case": {
+    "accessible": [],
+    "capacities": [
+      2,
+      2
+    ],
+    "changes": {},
+    "elderly": [],
+    "families": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "guests": [
+      0,
+      1,
+      2
+    ],
+    "heated": [],
+    "locked": {},
+    "name": "small_add_zero",
+    "previous": {
+      "0": 0,
+      "1": 1
+    },
+    "required": [],
+    "seed": 1712,
+    "separation": []
+  },
+  "enumerated_valid_plans": 6,
+  "expected_lexicographic_objective": [
+    0,
+    0
+  ]
+}

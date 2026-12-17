@@ -1,0 +1,57 @@
+{
+  "architecture": "x86_64",
+  "disposition": "Packaging and native Lambda smoke test approved",
+  "gate": "F5",
+  "higher_memory": "3538 MB rejected with ValidationException; exact account restriction unresolved",
+  "independent_cleanup": {
+    "lambda_absent": true,
+    "logs_absent": true,
+    "method": "separate read-only API checks after script cleanup",
+    "role_absent": true,
+    "s3_absent": true
+  },
+  "memory_mb": 1769,
+  "observed_peak_memory_mb": 194,
+  "region": "ap-southeast-2",
+  "runtime": "python3.13",
+  "smoke": [
+    {
+      "case": "smoke",
+      "cold_init_ms": [
+        3324.38
+      ],
+      "max_memory_mb": 194.0,
+      "memory_mb": 1769,
+      "runs": 2,
+      "runs_detail": [
+        {
+          "billed_ms": 3480.0,
+          "case": "smoke",
+          "client_ms": 6074.78,
+          "duration_ms": 155.19,
+          "http": 200,
+          "init_ms": 3324.38,
+          "invocation_in_process": null,
+          "max_memory_mb": 194.0,
+          "memory_mb": 1769,
+          "solver": "OPTIMAL",
+          "trial": 1
+        },
+        {
+          "billed_ms": 6.0,
+          "case": "smoke",
+          "client_ms": 1749.26,
+          "duration_ms": 5.01,
+          "http": 200,
+          "init_ms": null,
+          "invocation_in_process": null,
+          "max_memory_mb": 194.0,
+          "memory_mb": 1769,
+          "solver": "OPTIMAL",
+          "trial": 2
+        }
+      ],
+      "warm_median_ms": 5.01
+    }
+  ]
+}

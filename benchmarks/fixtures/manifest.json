@@ -1,0 +1,250 @@
+{
+  "fixtures": [
+    {
+      "path": "fixtures/initial/f3-100-1712-known_feasible.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "ada7defd4b0b0cb77d9b57373a31917439552f9a6de1d9cb4a03583397b42f0e"
+    },
+    {
+      "path": "fixtures/initial/f3-100-1812-known_feasible.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "b2a9b26ca20285ba8e76bb88eb78f02cee43c0c44a1c1fb4f6052c7fc659c907"
+    },
+    {
+      "path": "fixtures/initial/f3-100-1912-known_feasible.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "a09402828dacbd142bd50931e1c00308a304323e7c6c7fe8db0a49b486e45c10"
+    },
+    {
+      "path": "fixtures/initial/f3-200-1712-known_feasible.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "6b03c14dcc9599e6563b461b945a1c5871f627581292d29e7f0936a130b4ddfa"
+    },
+    {
+      "path": "fixtures/initial/f3-200-1812-known_feasible.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "20bbec8505cf8bc4d703a39f6040b8737a6d48b740cac76c493314ff4de94f54"
+    },
+    {
+      "path": "fixtures/initial/f3-200-1912-known_feasible.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "817948a7de1da694a2907f47de19afbbe21f2d9cd52e0ad2687471bd1e7c8f5d"
+    },
+    {
+      "path": "fixtures/initial/f3-400-1712-known_feasible.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "be44496f689ffbc476c47f549a1a11683de6352298d54bacb69f851bfeee8f6c"
+    },
+    {
+      "path": "fixtures/initial/f3-400-1812-known_feasible.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "20039ed912884238c5f0f47147e3b22c6bafbfc7dfa7d2dabaed1f5229fe60ac"
+    },
+    {
+      "path": "fixtures/initial/f3-400-1912-known_feasible.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "055e4e5f1d825f046235e8a7235a0629b2a33504b2256bb45fb51753dd9b2356"
+    },
+    {
+      "path": "fixtures/initial/f3-50-1712-infeasible_capacity_deficit.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "a9b39702649b4374d1baed993daac394e4071b2241c793bf99944fa98472b320"
+    },
+    {
+      "path": "fixtures/initial/f3-50-1712-known_feasible.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "48251fbf9e4e64c7ee665276e39c60827ba22471cd31cd31b22ebfbaf30cfa95"
+    },
+    {
+      "path": "fixtures/initial/f3-50-1812-known_feasible.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "1fcc7c21c3f03f389afdfb30923b3ab44ae12375cfddd8e4c10d3bd852f910db"
+    },
+    {
+      "path": "fixtures/initial/f3-50-1912-known_feasible.json",
+      "provenance": "Exact original F3 constraint input. Arrangements and construction witnesses excluded.",
+      "sha256": "8eb469b65fc3dc29242321950fb6857c3c2c5c14bb9ceb38070bae4a493cdcde"
+    },
+    {
+      "path": "fixtures/initial/f6a-tight-2012.json",
+      "provenance": "Tighter synthetic F6A workload. Constraint input only.",
+      "sha256": "2720681e62552b6430a0234d5a4d0af38532d03b15214829a92272054a534fec"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1712-additions.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "f31d1903ba14265244a25415e9eb785b9ca991a0b8e1e90af5636aba0a83fcb2"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1712-cancellations.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "69791270616a964f8a036df6164896def8b5facdb3c031afbaa6e8f94731e6f4"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1712-mixed.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "924ce1c592554edfe2c7551217041769999f985f75930c80a6fc1a778e816728"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1712-separation.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "32608c00360fcaf445c9537cfd7126c3a35f5f792c85a84aa1b02d23b21e3253"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1712-accessibility.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "c8e9962c3ed8d87f9745f3b575f9aa9bce2196cf7d464a177a0fe64f7f18de08"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1712-closure.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "8d620d62e38e2abd352ec6645ced7d119a137c55878a7ff9d702ffc6d2414aec"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1712-impossible.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "81785785d22f18596ddd11ce83d4ba474b08e4b495116c9c06009aaac6c08bd7"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1812-additions.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "0edc12a4b701a75165a3f2df916dcfb1cab83e7971dcb10d5194b1f0a974d20b"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1812-cancellations.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "0337f4eca07f33eee743ffb71f8cfa97ab2b9d7526b37c2114a3f84027ef0916"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1812-mixed.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "5df794580546be8dd90f55f53a1e9c99aa746ac70ef44d1eb3853d5e753c04a7"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1812-separation.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "a3e563a93985b557cc76c75cd5c8391cc64fa4bbecc0d71c2c0ffb81e6f162b6"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1812-accessibility.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "281ec3bb7ba504b407199b9082bce4e45abf00d4d8a3485666428373ab4da7d6"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1812-closure.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "e735c1062d9f8d6fb6380f10840ba0e2fecad2a6101fb434dad7c7dd7d92a121"
+    },
+    {
+      "path": "fixtures/replan/f4-200-1812-impossible.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "0b492c1574f24c056486f87190015088e2f90b7bfd4a23f61b5e01cf67ae8aae"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1712-additions.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "aaccfa8cccb0cd2a6a9ed5a22f3a2316de0f93f0ffccd1195e364c2444e9b6ab"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1712-cancellations.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "fb1556e534ad23ae6442476b3b5687ab91679c4032747093800322882485caa6"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1712-mixed.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "c9169baf0fe6c953844934d95dc4346ecc53e340dac42a2d0f22801186b02b1d"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1712-separation.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "16d702f91854f14fa3257a51d56db515acdc7dd9c586d4195123e28b9b34e014"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1712-accessibility.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "7394ad140326a39c8fb17951cd7fbc23c2bbf4d24b9598cd1e0d5f2d6a59fbd4"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1712-closure.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "f2abf9f2701d50775517772514c221571dc9133297a399d73ef76a5834188e1b"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1712-impossible.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "a8ca0cdbc02d6ea2bc248b47d5d7ba3ecff8792527451eee21daca51e3e30be7"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1812-additions.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "d1f61a986e5022473e7fe7b08465d985d8db6ceef30ab87099aac03c6ff3b410"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1812-cancellations.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "edc8a81b08aa31b467bae7fe1bf2d450ead2d289cbe3207039d6774d7cc0fce7"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1812-mixed.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "eabaa2702631691d37d5ac3987c7b7cd14c6362423ae78489b33fb5d17c3d0c1"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1812-separation.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "a23260c9f4d742ae42dc0e7de9542a867191a3d5c190db45ca1e8a13a1189fab"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1812-accessibility.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "4a4d2ed4bdcba27e4560634f66df73b6a5bd3f5d27cad12cc32a279ae7222f79"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1812-closure.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "19043f4b58ce530fb13594ccfcc68869c250990ccb22851037030120e2f38fed"
+    },
+    {
+      "path": "fixtures/replan/f4-400-1812-impossible.json",
+      "provenance": "Existing accepted solver plan and changed constraints from F4. Allowed only as the prior plan in replanning.",
+      "sha256": "b2826030f4d00a53d852457b12804d3332f801ea54feac02b377aad18ccd7b2c"
+    },
+    {
+      "path": "fixtures/replan/small_add_zero.json",
+      "provenance": "Hand-built synthetic exhaustive reference fixture. The prior plan is for replanning only.",
+      "sha256": "316d8eaef894a09bc91a5df33c9b3d7d790dbd5215076ee59192af3f05a32559"
+    },
+    {
+      "path": "fixtures/replan/small_cancel_zero.json",
+      "provenance": "Hand-built synthetic exhaustive reference fixture. The prior plan is for replanning only.",
+      "sha256": "2231dfa044909a33e51709406be091e37466226577dc97e92157e5bcef0ef096"
+    },
+    {
+      "path": "fixtures/replan/small_mixed_tradeoff.json",
+      "provenance": "Hand-built synthetic exhaustive reference fixture. The prior plan is for replanning only.",
+      "sha256": "50dcb13a2976e8d3853ee4d2bf966c25787da18f5d4d7d6f28b9a0da0ff4d6b5"
+    },
+    {
+      "path": "fixtures/replan/small_separation_one.json",
+      "provenance": "Hand-built synthetic exhaustive reference fixture. The prior plan is for replanning only.",
+      "sha256": "747e3f45c0245042073fb82e9e6a149e5cf433996b39776c8009dd4602e61506"
+    },
+    {
+      "path": "fixtures/replan/small_accessibility_swap_two.json",
+      "provenance": "Hand-built synthetic exhaustive reference fixture. The prior plan is for replanning only.",
+      "sha256": "80671b6adb31c758eaaf10224bd064dc4e64d55e0bb721cce3b90747d52d723e"
+    },
+    {
+      "path": "fixtures/replan/small_closure_two.json",
+      "provenance": "Hand-built synthetic exhaustive reference fixture. The prior plan is for replanning only.",
+      "sha256": "ab1b7a73a1766f2dc4744d51a4f8bc61112fcfa3334b968b17f76fda2296628e"
+    },
+    {
+      "path": "fixtures/replan/small_impossible_locked_separation.json",
+      "provenance": "Hand-built synthetic exhaustive reference fixture. The prior plan is for replanning only.",
+      "sha256": "15f98227a7da99164ba5dd623f3ffd457e20fcc77d8108cb62f3c9e668faec6f"
+    }
+  ],
+  "schema_version": 1
+}

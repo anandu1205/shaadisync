@@ -1,0 +1,31 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+*.pfx
+*.p12
+*.tfstate*
+secrets/
+# Runtime and build outputs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+coverage/
+build/
+.aws-sam/
+*.zip
+*.log
+# Local tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.codex/config.local.toml

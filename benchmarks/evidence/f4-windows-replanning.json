@@ -1,0 +1,4751 @@
+{
+  "host": {
+    "budget_s": 5.0,
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1334U",
+    "elapsed_scope": "Model construction, hint encoding, solver stages, extraction and validation; excludes loading F3 plan, scenario generation, interpreter startup and evidence I/O.",
+    "logical_cpus": 12,
+    "ortools": "9.15.6755",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.2",
+    "relocation_first_pass_cap_s": 2.8,
+    "reserve_s": 0.4,
+    "seeds": [
+      1712,
+      1812
+    ],
+    "workers": 8
+  },
+  "realistic": [
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 4,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "additions",
+        "seed": 1712
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.17427779996069148,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_only",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 11,
+            "extra_family_tables": 11,
+            "weighted": 33
+          },
+          "primary": {
+            "bound": 33.0,
+            "objective": 33.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 11,
+              "weighted": 33
+            },
+            "recomputed": 33,
+            "relocated": 122,
+            "solve_s": 4.188707399996929,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.425720400025602,
+            "validation_s": 0.00536479998845607,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 122,
+          "secondary": null,
+          "solve_s": 4.188707399996929,
+          "total_s": 4.3685584999620914,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.29190219996962696,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 200,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 12,
+            "extra_family_tables": 12,
+            "weighted": 36
+          },
+          "primary": {
+            "bound": 0.0,
+            "objective": 0.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 12,
+              "extra_family_tables": 13,
+              "weighted": 38
+            },
+            "recomputed": 0,
+            "relocated": 0,
+            "solve_s": 0.2809397999662906,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.004678299999795854,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 0,
+          "secondary": {
+            "bound": 36.0,
+            "objective": 36.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 12,
+              "extra_family_tables": 12,
+              "weighted": 36
+            },
+            "recomputed": 36,
+            "relocated": 0,
+            "solve_s": 0.0790190999978222,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.022427400015294,
+            "validation_s": 0.00988840003265068,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.3599588999641128,
+          "total_s": 0.6667901999899186,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 0,
+          "cancelled": 2,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "cancellations",
+        "seed": 1712
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.1923249999526888,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_only",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 11,
+            "extra_family_tables": 10,
+            "weighted": 31
+          },
+          "primary": {
+            "bound": 31.0,
+            "objective": 31.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 10,
+              "weighted": 31
+            },
+            "recomputed": 31,
+            "relocated": 135,
+            "solve_s": 2.055474499997217,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.40767290003132,
+            "validation_s": 0.004724600003100932,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 135,
+          "secondary": null,
+          "solve_s": 2.055474499997217,
+          "total_s": 2.252725999976974,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.2646112000220455,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 198,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 11,
+            "extra_family_tables": 10,
+            "weighted": 31
+          },
+          "primary": {
+            "bound": 0.0,
+            "objective": 0.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 10,
+              "weighted": 31
+            },
+            "recomputed": 0,
+            "relocated": 0,
+            "solve_s": 0.2666183999972418,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.004781000025104731,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 0,
+          "secondary": {
+            "bound": 31.0,
+            "objective": 31.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 10,
+              "weighted": 31
+            },
+            "recomputed": 31,
+            "relocated": 0,
+            "solve_s": 0.04609680001158267,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.0639459999743845,
+            "validation_s": 0.007541900034993887,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.31271520000882447,
+          "total_s": 0.5899558000382967,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 4,
+          "cancelled": 2,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "mixed",
+        "seed": 1712
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.15751910000108182,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_only",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 11,
+            "extra_family_tables": 10,
+            "weighted": 31
+          },
+          "primary": {
+            "bound": 31.0,
+            "objective": 31.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 10,
+              "weighted": 31
+            },
+            "recomputed": 31,
+            "relocated": 131,
+            "solve_s": 3.0210641999728978,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.442479999992065,
+            "validation_s": 0.007378600013907999,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 131,
+          "secondary": null,
+          "solve_s": 3.0210641999728978,
+          "total_s": 3.186291499994695,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.3472881999332458,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 198,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 12,
+            "extra_family_tables": 12,
+            "weighted": 36
+          },
+          "primary": {
+            "bound": 0.0,
+            "objective": 0.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 12,
+              "extra_family_tables": 13,
+              "weighted": 38
+            },
+            "recomputed": 0,
+            "relocated": 0,
+            "solve_s": 0.3316995999775827,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.008703700033947825,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 0,
+          "secondary": {
+            "bound": 36.0,
+            "objective": 36.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 12,
+              "extra_family_tables": 12,
+              "weighted": 36
+            },
+            "recomputed": 36,
+            "relocated": 0,
+            "solve_s": 0.14497759996447712,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.9122545999940486,
+            "validation_s": 0.011074200039729476,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.4766771999420598,
+          "total_s": 0.8444346999749541,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 2
+        },
+        "name": "separation",
+        "seed": 1712
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.19262220000382513,
+          "computed_relocation_lower_bound": 2,
+          "final_source": "preference_only",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 11,
+            "extra_family_tables": 10,
+            "weighted": 31
+          },
+          "primary": {
+            "bound": 31.0,
+            "objective": 31.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 10,
+              "weighted": 31
+            },
+            "recomputed": 31,
+            "relocated": 128,
+            "solve_s": 2.8006720999837853,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.407375899981707,
+            "validation_s": 0.00975780002772808,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 128,
+          "secondary": null,
+          "solve_s": 2.8006720999837853,
+          "total_s": 3.0034088999964297,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.22967199998674914,
+          "computed_relocation_lower_bound": 2,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 200,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 11,
+            "extra_family_tables": 11,
+            "weighted": 33
+          },
+          "primary": {
+            "bound": 2.0,
+            "objective": 2.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 12,
+              "weighted": 35
+            },
+            "recomputed": 2,
+            "relocated": 2,
+            "solve_s": 0.29088929999852553,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.008314299979247153,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 2,
+          "secondary": {
+            "bound": 33.0,
+            "objective": 33.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 11,
+              "weighted": 33
+            },
+            "recomputed": 33,
+            "relocated": 2,
+            "solve_s": 0.11972940003033727,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.071066600002814,
+            "validation_s": 0.009540200000628829,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.4106187000288628,
+          "total_s": 0.6585093999747187,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "unhinted": {
+          "build_s": 0.2479703999706544,
+          "computed_relocation_lower_bound": 2,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 0,
+          "method": "unhinted",
+          "preferences": {
+            "cold_elderly": 11,
+            "extra_family_tables": 11,
+            "weighted": 33
+          },
+          "primary": {
+            "bound": 2.0,
+            "objective": 2.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 12,
+              "weighted": 35
+            },
+            "recomputed": 2,
+            "relocated": 2,
+            "solve_s": 0.43052329996135086,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.010493300040252507,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 2,
+          "secondary": {
+            "bound": 33.0,
+            "objective": 33.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 11,
+              "weighted": 33
+            },
+            "recomputed": 33,
+            "relocated": 2,
+            "solve_s": 0.1903860000311397,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.91092560000252,
+            "validation_s": 0.011278699967078865,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.6209092999924906,
+          "total_s": 0.8911381000070833,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 2,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "accessibility",
+        "seed": 1712
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.17659510002704337,
+          "computed_relocation_lower_bound": 2,
+          "final_source": "preference_only",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 12,
+            "extra_family_tables": 10,
+            "weighted": 32
+          },
+          "primary": {
+            "bound": 32.0,
+            "objective": 32.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 12,
+              "extra_family_tables": 10,
+              "weighted": 32
+            },
+            "recomputed": 32,
+            "relocated": 123,
+            "solve_s": 2.2575042999815196,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.423402999958489,
+            "validation_s": 0.006833299994468689,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 123,
+          "secondary": null,
+          "solve_s": 2.2575042999815196,
+          "total_s": 2.4413452000007965,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.3279696999816224,
+          "computed_relocation_lower_bound": 2,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 198,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 11,
+            "extra_family_tables": 12,
+            "weighted": 35
+          },
+          "primary": {
+            "bound": 2.0,
+            "objective": 2.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 12,
+              "weighted": 35
+            },
+            "recomputed": 2,
+            "relocated": 2,
+            "solve_s": 0.3143376000225544,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.009031000023242086,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 2,
+          "secondary": {
+            "bound": 35.0,
+            "objective": 35.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 12,
+              "weighted": 35
+            },
+            "recomputed": 35,
+            "relocated": 2,
+            "solve_s": 0.05970839998917654,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.948545400018338,
+            "validation_s": 0.010654599987901747,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.37404600001173094,
+          "total_s": 0.7221519000013359,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": 10,
+          "new_pairs": 0
+        },
+        "name": "closure",
+        "seed": 1712
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.17546420003054664,
+          "computed_relocation_lower_bound": 8,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 11,
+            "extra_family_tables": 12,
+            "weighted": 35
+          },
+          "primary": {
+            "bound": 32.0,
+            "objective": 35.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 11,
+              "extra_family_tables": 12,
+              "weighted": 35
+            },
+            "recomputed": 35,
+            "relocated": 131,
+            "solve_s": 4.454429000033997,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.424534400017,
+            "validation_s": 0.00244159996509552,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 131,
+          "secondary": null,
+          "solve_s": 4.454429000033997,
+          "total_s": 4.63244700001087,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.28296549996593967,
+          "computed_relocation_lower_bound": 8,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 192,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 14,
+            "extra_family_tables": 11,
+            "weighted": 36
+          },
+          "primary": {
+            "bound": 8.0,
+            "objective": 8.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 14,
+              "extra_family_tables": 15,
+              "weighted": 44
+            },
+            "recomputed": 8,
+            "relocated": 8,
+            "solve_s": 0.36564769997494295,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.005520300008356571,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 8,
+          "secondary": {
+            "bound": 36.0,
+            "objective": 36.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 14,
+              "extra_family_tables": 11,
+              "weighted": 36
+            },
+            "recomputed": 36,
+            "relocated": 8,
+            "solve_s": 0.07671579997986555,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.945821299997624,
+            "validation_s": 0.010055000020656735,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.4423634999548085,
+          "total_s": 0.7413029000163078,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "unhinted": {
+          "build_s": 0.08587179996538907,
+          "computed_relocation_lower_bound": 8,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 0,
+          "method": "unhinted",
+          "preferences": {
+            "cold_elderly": 14,
+            "extra_family_tables": 11,
+            "weighted": 36
+          },
+          "primary": {
+            "bound": 8.0,
+            "objective": 8.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 14,
+              "extra_family_tables": 15,
+              "weighted": 44
+            },
+            "recomputed": 8,
+            "relocated": 8,
+            "solve_s": 0.1640168999438174,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.0020899000228382647,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 8,
+          "secondary": {
+            "bound": 36.0,
+            "objective": 36.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 14,
+              "extra_family_tables": 11,
+              "weighted": 36
+            },
+            "recomputed": 36,
+            "relocated": 8,
+            "solve_s": 0.05227099999319762,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.347992200020235,
+            "validation_s": 0.0036430000327527523,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.21628789993701503,
+          "total_s": 0.3080335999839008,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 52,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "impossible",
+        "seed": 1712
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.040467799990437925,
+          "computed_relocation_lower_bound": 33,
+          "final_source": null,
+          "final_status": "INFEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": null,
+          "primary": {
+            "bound": null,
+            "objective": null,
+            "solve_s": 0.20318090001819655,
+            "status": "INFEASIBLE",
+            "time_limit_s": 4.559531100001186
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": null,
+          "secondary": null,
+          "solve_s": 0.20318090001819655,
+          "total_s": 0.24372909998055547,
+          "violations": null
+        },
+        "hint": {
+          "build_s": 0.06860900000901893,
+          "computed_relocation_lower_bound": 33,
+          "final_source": null,
+          "final_status": "INFEASIBLE",
+          "hinted_guests": 167,
+          "method": "hint",
+          "preferences": null,
+          "primary": {
+            "bound": null,
+            "objective": null,
+            "solve_s": 0.15816439996706322,
+            "status": "INFEASIBLE",
+            "time_limit_s": 2.8
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": null,
+          "secondary": null,
+          "solve_s": 0.15816439996706322,
+          "total_s": 0.2268303000018932,
+          "violations": null
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 4,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "additions",
+        "seed": 1812
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.06821719999425113,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_only",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 7,
+            "extra_family_tables": 10,
+            "weighted": 27
+          },
+          "primary": {
+            "bound": 27.0,
+            "objective": 27.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 7,
+              "extra_family_tables": 10,
+              "weighted": 27
+            },
+            "recomputed": 27,
+            "relocated": 124,
+            "solve_s": 4.312138399982359,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.531782300001941,
+            "validation_s": 0.0030642999918200076,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 124,
+          "secondary": null,
+          "solve_s": 4.312138399982359,
+          "total_s": 4.3835732999723405,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.11123140004929155,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 200,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 9,
+            "extra_family_tables": 11,
+            "weighted": 31
+          },
+          "primary": {
+            "bound": 0.0,
+            "objective": 0.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 9,
+              "extra_family_tables": 12,
+              "weighted": 33
+            },
+            "recomputed": 0,
+            "relocated": 0,
+            "solve_s": 0.23817290004808456,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.007416899956297129,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 0,
+          "secondary": {
+            "bound": 31.0,
+            "objective": 31.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 9,
+              "extra_family_tables": 11,
+              "weighted": 31
+            },
+            "recomputed": 31,
+            "relocated": 0,
+            "solve_s": 0.05140699999174103,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.243096399959176,
+            "validation_s": 0.0027504999889060855,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.2895799000398256,
+          "total_s": 0.41121620003832504,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 0,
+          "cancelled": 2,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "cancellations",
+        "seed": 1812
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.10644820000743493,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_only",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 8,
+            "extra_family_tables": 9,
+            "weighted": 26
+          },
+          "primary": {
+            "bound": 26.0,
+            "objective": 26.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 8,
+              "extra_family_tables": 9,
+              "weighted": 26
+            },
+            "recomputed": 26,
+            "relocated": 125,
+            "solve_s": 4.13718499999959,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.493550699984189,
+            "validation_s": 0.00227719999384135,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 125,
+          "secondary": null,
+          "solve_s": 4.13718499999959,
+          "total_s": 4.246016099990811,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.0987897000159137,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 198,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 8,
+            "extra_family_tables": 9,
+            "weighted": 26
+          },
+          "primary": {
+            "bound": 0.0,
+            "objective": 0.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 8,
+              "extra_family_tables": 9,
+              "weighted": 26
+            },
+            "recomputed": 0,
+            "relocated": 0,
+            "solve_s": 0.1309186000144109,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.0024710000143386424,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 0,
+          "secondary": {
+            "bound": 26.0,
+            "objective": 26.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 8,
+              "extra_family_tables": 9,
+              "weighted": 26
+            },
+            "recomputed": 26,
+            "relocated": 0,
+            "solve_s": 0.025467000028584152,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.367778599984012,
+            "validation_s": 0.0022572000161744654,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.15638560004299507,
+          "total_s": 0.26005819998681545,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 4,
+          "cancelled": 2,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "mixed",
+        "seed": 1812
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.05801209999481216,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 8,
+            "extra_family_tables": 13,
+            "weighted": 34
+          },
+          "primary": {
+            "bound": 29.0,
+            "objective": 34.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 8,
+              "extra_family_tables": 13,
+              "weighted": 34
+            },
+            "recomputed": 34,
+            "relocated": 132,
+            "solve_s": 4.5640774999628775,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.541986999998334,
+            "validation_s": 0.0023941000108607113,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 132,
+          "secondary": null,
+          "solve_s": 4.5640774999628775,
+          "total_s": 4.62462219997542,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.11033199995290488,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 198,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 9,
+            "extra_family_tables": 11,
+            "weighted": 31
+          },
+          "primary": {
+            "bound": 0.0,
+            "objective": 0.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 9,
+              "extra_family_tables": 12,
+              "weighted": 33
+            },
+            "recomputed": 0,
+            "relocated": 0,
+            "solve_s": 0.17436760000418872,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.0024123999755829573,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 0,
+          "secondary": {
+            "bound": 31.0,
+            "objective": 31.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 9,
+              "extra_family_tables": 11,
+              "weighted": 31
+            },
+            "recomputed": 31,
+            "relocated": 0,
+            "solve_s": 0.04758119996404275,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.312845700036268,
+            "validation_s": 0.003389800025615841,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.22194879996823147,
+          "total_s": 0.33827690000180155,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 2
+        },
+        "name": "separation",
+        "seed": 1812
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.05965419998392463,
+          "computed_relocation_lower_bound": 2,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 8,
+            "extra_family_tables": 10,
+            "weighted": 28
+          },
+          "primary": {
+            "bound": 26.0,
+            "objective": 28.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 8,
+              "extra_family_tables": 10,
+              "weighted": 28
+            },
+            "recomputed": 28,
+            "relocated": 119,
+            "solve_s": 4.569097500003409,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.540345000009983,
+            "validation_s": 0.004526200005784631,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 119,
+          "secondary": null,
+          "solve_s": 4.569097500003409,
+          "total_s": 4.633477099996526,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.10633690003305674,
+          "computed_relocation_lower_bound": 2,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 200,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 8,
+            "extra_family_tables": 11,
+            "weighted": 30
+          },
+          "primary": {
+            "bound": 2.0,
+            "objective": 2.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 8,
+              "extra_family_tables": 11,
+              "weighted": 30
+            },
+            "recomputed": 2,
+            "relocated": 2,
+            "solve_s": 0.2467596000060439,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.002376899996306747,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 2,
+          "secondary": {
+            "bound": 30.0,
+            "objective": 30.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 8,
+              "extra_family_tables": 11,
+              "weighted": 30
+            },
+            "recomputed": 30,
+            "relocated": 2,
+            "solve_s": 0.06766369997058064,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.24446510002017,
+            "validation_s": 0.0025808000355027616,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.31442329997662455,
+          "total_s": 0.42591609997907653,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 2,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "accessibility",
+        "seed": 1812
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.064741000009235,
+          "computed_relocation_lower_bound": 2,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 7,
+            "extra_family_tables": 12,
+            "weighted": 31
+          },
+          "primary": {
+            "bound": 28.0,
+            "objective": 31.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 7,
+              "extra_family_tables": 12,
+              "weighted": 31
+            },
+            "recomputed": 31,
+            "relocated": 123,
+            "solve_s": 4.569473200011998,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.535258399986196,
+            "validation_s": 0.0024324999540112913,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 123,
+          "secondary": null,
+          "solve_s": 4.569473200011998,
+          "total_s": 4.6368026999989524,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.11316000000806525,
+          "computed_relocation_lower_bound": 2,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 198,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 8,
+            "extra_family_tables": 11,
+            "weighted": 30
+          },
+          "primary": {
+            "bound": 2.0,
+            "objective": 2.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 8,
+              "extra_family_tables": 11,
+              "weighted": 30
+            },
+            "recomputed": 2,
+            "relocated": 2,
+            "solve_s": 0.19038250000448897,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.0029548999737016857,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 2,
+          "secondary": {
+            "bound": 30.0,
+            "objective": 30.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 8,
+              "extra_family_tables": 11,
+              "weighted": 30
+            },
+            "recomputed": 30,
+            "relocated": 2,
+            "solve_s": 0.030120399955194443,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.293455200002063,
+            "validation_s": 0.0023794000153429806,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.22050289995968342,
+          "total_s": 0.3391731000156142,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": 16,
+          "new_pairs": 0
+        },
+        "name": "closure",
+        "seed": 1812
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.06267469999147579,
+          "computed_relocation_lower_bound": 8,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 9,
+            "extra_family_tables": 10,
+            "weighted": 29
+          },
+          "primary": {
+            "bound": 26.0,
+            "objective": 29.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 9,
+              "extra_family_tables": 10,
+              "weighted": 29
+            },
+            "recomputed": 29,
+            "relocated": 130,
+            "solve_s": 4.55707069998607,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.5373240999993865,
+            "validation_s": 0.00222389999544248,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 130,
+          "secondary": null,
+          "solve_s": 4.55707069998607,
+          "total_s": 4.622086399991531,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.11433780007064342,
+          "computed_relocation_lower_bound": 8,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 192,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 8,
+            "extra_family_tables": 12,
+            "weighted": 32
+          },
+          "primary": {
+            "bound": 8.0,
+            "objective": 8.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 8,
+              "extra_family_tables": 13,
+              "weighted": 34
+            },
+            "recomputed": 8,
+            "relocated": 8,
+            "solve_s": 0.2044770999928005,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.003442400018684566,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 8,
+          "secondary": {
+            "bound": 32.0,
+            "objective": 32.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 8,
+              "extra_family_tables": 12,
+              "weighted": 32
+            },
+            "recomputed": 32,
+            "relocated": 8,
+            "solve_s": 0.04720399994403124,
+            "status": "OPTIMAL",
+            "time_limit_s": 4.277695699967444,
+            "validation_s": 0.0024284000392071903,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.25168109993683174,
+          "total_s": 0.37205320002976805,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 54,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "impossible",
+        "seed": 1812
+      },
+      "n": 200,
+      "results": {
+        "full": {
+          "build_s": 0.049921800033189356,
+          "computed_relocation_lower_bound": 36,
+          "final_source": null,
+          "final_status": "INFEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": null,
+          "primary": {
+            "bound": null,
+            "objective": null,
+            "solve_s": 0.22655209997901693,
+            "status": "INFEASIBLE",
+            "time_limit_s": 4.550077399960719
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": null,
+          "secondary": null,
+          "solve_s": 0.22655209997901693,
+          "total_s": 0.27652460004901513,
+          "violations": null
+        },
+        "hint": {
+          "build_s": 0.06056970002828166,
+          "computed_relocation_lower_bound": 36,
+          "final_source": null,
+          "final_status": "INFEASIBLE",
+          "hinted_guests": 164,
+          "method": "hint",
+          "preferences": null,
+          "primary": {
+            "bound": null,
+            "objective": null,
+            "solve_s": 0.15556639997521415,
+            "status": "INFEASIBLE",
+            "time_limit_s": 2.8
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": null,
+          "secondary": null,
+          "solve_s": 0.15556639997521415,
+          "total_s": 0.21621939999749884,
+          "violations": null
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 8,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "additions",
+        "seed": 1712
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.25914300000295043,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 41,
+            "extra_family_tables": 63,
+            "weighted": 167
+          },
+          "primary": {
+            "bound": -111.0,
+            "objective": 167.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 41,
+              "extra_family_tables": 63,
+              "weighted": 167
+            },
+            "recomputed": 167,
+            "relocated": 251,
+            "solve_s": 4.3844241999904625,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.3408558000461195,
+            "validation_s": 0.012183100043330342,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 251,
+          "secondary": null,
+          "solve_s": 4.3844241999904625,
+          "total_s": 4.656147999980021,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.44647590001113713,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 400,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 31,
+            "extra_family_tables": 33,
+            "weighted": 97
+          },
+          "primary": {
+            "bound": 0.0,
+            "objective": 0.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 31,
+              "extra_family_tables": 35,
+              "weighted": 101
+            },
+            "recomputed": 0,
+            "relocated": 0,
+            "solve_s": 0.946886399993673,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.010834600019734353,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 0,
+          "secondary": {
+            "bound": 97.0,
+            "objective": 97.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 31,
+              "extra_family_tables": 33,
+              "weighted": 97
+            },
+            "recomputed": 97,
+            "relocated": 0,
+            "solve_s": 0.16576520004309714,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.1957140999962577,
+            "validation_s": 0.010297399945557117,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 1.11265160003677,
+          "total_s": 1.580582200025674,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 0,
+          "cancelled": 4,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "cancellations",
+        "seed": 1712
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.2304333999636583,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 34,
+            "extra_family_tables": 47,
+            "weighted": 128
+          },
+          "primary": {
+            "bound": -28.0,
+            "objective": 128.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 34,
+              "extra_family_tables": 47,
+              "weighted": 128
+            },
+            "recomputed": 128,
+            "relocated": 194,
+            "solve_s": 4.4437754999962635,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.3695653000264425,
+            "validation_s": 0.015597199962940067,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 194,
+          "secondary": null,
+          "solve_s": 4.4437754999962635,
+          "total_s": 4.690310399979353,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.5703876000479795,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 396,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 28,
+            "extra_family_tables": 30,
+            "weighted": 88
+          },
+          "primary": {
+            "bound": 0.0,
+            "objective": 0.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 30,
+              "weighted": 88
+            },
+            "recomputed": 0,
+            "relocated": 0,
+            "solve_s": 0.6953769999672659,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.009075800015125424,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 0,
+          "secondary": {
+            "bound": 88.0,
+            "objective": 88.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 30,
+              "weighted": 88
+            },
+            "recomputed": 88,
+            "relocated": 0,
+            "solve_s": 0.09744700003648177,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.325081099953968,
+            "validation_s": 0.01191499998094514,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.7928240000037476,
+          "total_s": 1.384635700029321,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 8,
+          "cancelled": 4,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "mixed",
+        "seed": 1712
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.32498040003702044,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 23,
+            "extra_family_tables": 91,
+            "weighted": 205
+          },
+          "primary": {
+            "bound": -67.0,
+            "objective": 205.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 23,
+              "extra_family_tables": 91,
+              "weighted": 205
+            },
+            "recomputed": 205,
+            "relocated": 262,
+            "solve_s": 4.340272200002801,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.275018699956126,
+            "validation_s": 0.013762400019913912,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 262,
+          "secondary": null,
+          "solve_s": 4.340272200002801,
+          "total_s": 4.67933960002847,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.6877146000042558,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 396,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 30,
+            "extra_family_tables": 33,
+            "weighted": 96
+          },
+          "primary": {
+            "bound": 0.0,
+            "objective": 0.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 30,
+              "extra_family_tables": 36,
+              "weighted": 102
+            },
+            "recomputed": 0,
+            "relocated": 0,
+            "solve_s": 1.0685316000017338,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.010482799960300326,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 0,
+          "secondary": {
+            "bound": 96.0,
+            "objective": 96.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 30,
+              "extra_family_tables": 33,
+              "weighted": 96
+            },
+            "recomputed": 96,
+            "relocated": 0,
+            "solve_s": 0.1599565000506118,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8330963999847882,
+            "validation_s": 0.010559699963778257,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 1.2284881000523455,
+          "total_s": 1.9377479000249878,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 4
+        },
+        "name": "separation",
+        "seed": 1712
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.24871559999883175,
+          "computed_relocation_lower_bound": 4,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 25,
+            "extra_family_tables": 49,
+            "weighted": 123
+          },
+          "primary": {
+            "bound": -33.0,
+            "objective": 123.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 25,
+              "extra_family_tables": 49,
+              "weighted": 123
+            },
+            "recomputed": 123,
+            "relocated": 198,
+            "solve_s": 4.403752700018231,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.351283499994315,
+            "validation_s": 0.01113279996206984,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 198,
+          "secondary": null,
+          "solve_s": 4.403752700018231,
+          "total_s": 4.663918000005651,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.5972426000516862,
+          "computed_relocation_lower_bound": 4,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 400,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 28,
+            "extra_family_tables": 32,
+            "weighted": 92
+          },
+          "primary": {
+            "bound": 4.0,
+            "objective": 4.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 33,
+              "weighted": 94
+            },
+            "recomputed": 4,
+            "relocated": 4,
+            "solve_s": 0.915638200007379,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.011595699994359165,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 4,
+          "secondary": {
+            "bound": 92.0,
+            "objective": 92.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 32,
+              "weighted": 92
+            },
+            "recomputed": 92,
+            "relocated": 4,
+            "solve_s": 0.4859419999993406,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.0754559000139126,
+            "validation_s": 0.016588400001637638,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 1.4015802000067197,
+          "total_s": 2.027555599983316,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "unhinted": {
+          "build_s": 0.3460136000649072,
+          "computed_relocation_lower_bound": 4,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 0,
+          "method": "unhinted",
+          "preferences": {
+            "cold_elderly": 28,
+            "extra_family_tables": 32,
+            "weighted": 92
+          },
+          "primary": {
+            "bound": 4.0,
+            "objective": 4.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 33,
+              "weighted": 94
+            },
+            "recomputed": 4,
+            "relocated": 4,
+            "solve_s": 0.9205499999807216,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.009732100006658584,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 4,
+          "secondary": {
+            "bound": 92.0,
+            "objective": 92.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 32,
+              "weighted": 92
+            },
+            "recomputed": 92,
+            "relocated": 4,
+            "solve_s": 0.4663945999927819,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.3236671999562533,
+            "validation_s": 0.009219600004144013,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 1.3869445999735035,
+          "total_s": 1.7522009999956936,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 4,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "accessibility",
+        "seed": 1712
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.23313629999756813,
+          "computed_relocation_lower_bound": 4,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 23,
+            "extra_family_tables": 80,
+            "weighted": 183
+          },
+          "primary": {
+            "bound": -75.0,
+            "objective": 183.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 23,
+              "extra_family_tables": 80,
+              "weighted": 183
+            },
+            "recomputed": 183,
+            "relocated": 280,
+            "solve_s": 4.408944700029679,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.366862699994817,
+            "validation_s": 0.009654399997089058,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 280,
+          "secondary": null,
+          "solve_s": 4.408944700029679,
+          "total_s": 4.652050199976657,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.44549000001279637,
+          "computed_relocation_lower_bound": 4,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 396,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 28,
+            "extra_family_tables": 34,
+            "weighted": 96
+          },
+          "primary": {
+            "bound": 4.0,
+            "objective": 4.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 34,
+              "weighted": 96
+            },
+            "recomputed": 4,
+            "relocated": 4,
+            "solve_s": 0.886281399987638,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.010634400008711964,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 4,
+          "secondary": {
+            "bound": 96.0,
+            "objective": 96.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 34,
+              "weighted": 96
+            },
+            "recomputed": 96,
+            "relocated": 4,
+            "solve_s": 0.11853189999237657,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.2574986999621616,
+            "validation_s": 0.015086799976415932,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 1.0048132999800146,
+          "total_s": 1.4767232000012882,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": 25,
+          "new_pairs": 0
+        },
+        "name": "closure",
+        "seed": 1712
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.24267589999362826,
+          "computed_relocation_lower_bound": 8,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 30,
+            "extra_family_tables": 49,
+            "weighted": 128
+          },
+          "primary": {
+            "bound": -74.0,
+            "objective": 128.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 30,
+              "extra_family_tables": 49,
+              "weighted": 128
+            },
+            "recomputed": 128,
+            "relocated": 169,
+            "solve_s": 4.412035899993498,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.357322399993427,
+            "validation_s": 0.011428800004068762,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 169,
+          "secondary": null,
+          "solve_s": 4.412035899993498,
+          "total_s": 4.667233099986333,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.4529299999703653,
+          "computed_relocation_lower_bound": 8,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 392,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 28,
+            "extra_family_tables": 30,
+            "weighted": 88
+          },
+          "primary": {
+            "bound": 8.0,
+            "objective": 8.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 34,
+              "weighted": 96
+            },
+            "recomputed": 8,
+            "relocated": 8,
+            "solve_s": 0.904557499976363,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.009946500009391457,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 8,
+          "secondary": {
+            "bound": 88.0,
+            "objective": 88.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 30,
+              "weighted": 88
+            },
+            "recomputed": 88,
+            "relocated": 8,
+            "solve_s": 0.18071009998675436,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.232466699986253,
+            "validation_s": 0.010214800015091896,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 1.0852675999631174,
+          "total_s": 1.5587226999923587,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "unhinted": {
+          "build_s": 0.3726051999256015,
+          "computed_relocation_lower_bound": 8,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 0,
+          "method": "unhinted",
+          "preferences": {
+            "cold_elderly": 28,
+            "extra_family_tables": 30,
+            "weighted": 88
+          },
+          "primary": {
+            "bound": 8.0,
+            "objective": 8.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 34,
+              "weighted": 96
+            },
+            "recomputed": 8,
+            "relocated": 8,
+            "solve_s": 0.9316899999976158,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.009798699989914894,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 8,
+          "secondary": {
+            "bound": 88.0,
+            "objective": 88.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 30,
+              "weighted": 88
+            },
+            "recomputed": 88,
+            "relocated": 8,
+            "solve_s": 0.200109799974598,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.285754900041502,
+            "validation_s": 0.014657000021543354,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 1.1317997999722138,
+          "total_s": 1.5295456999447197,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 107,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "impossible",
+        "seed": 1712
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.19849380000960082,
+          "computed_relocation_lower_bound": 84,
+          "final_source": null,
+          "final_status": "INFEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": null,
+          "primary": {
+            "bound": null,
+            "objective": null,
+            "solve_s": 1.3877439000061713,
+            "status": "INFEASIBLE",
+            "time_limit_s": 4.401505299983546
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": null,
+          "secondary": null,
+          "solve_s": 1.3877439000061713,
+          "total_s": 1.5863101999857463,
+          "violations": null
+        },
+        "hint": {
+          "build_s": 0.24854479997884482,
+          "computed_relocation_lower_bound": 84,
+          "final_source": null,
+          "final_status": "INFEASIBLE",
+          "hinted_guests": 316,
+          "method": "hint",
+          "preferences": null,
+          "primary": {
+            "bound": null,
+            "objective": null,
+            "solve_s": 0.7496251999982633,
+            "status": "INFEASIBLE",
+            "time_limit_s": 2.8
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": null,
+          "secondary": null,
+          "solve_s": 0.7496251999982633,
+          "total_s": 0.9982522999634966,
+          "violations": null
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 8,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "additions",
+        "seed": 1812
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.25408889999380335,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 31,
+            "extra_family_tables": 46,
+            "weighted": 123
+          },
+          "primary": {
+            "bound": -129.0,
+            "objective": 123.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 31,
+              "extra_family_tables": 46,
+              "weighted": 123
+            },
+            "recomputed": 123,
+            "relocated": 213,
+            "solve_s": 4.411774899985176,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.345909899997059,
+            "validation_s": 0.01565910002682358,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 213,
+          "secondary": null,
+          "solve_s": 4.411774899985176,
+          "total_s": 4.681895599991549,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.5351842999225482,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "relocation",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 400,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 24,
+            "extra_family_tables": 41,
+            "weighted": 106
+          },
+          "primary": {
+            "bound": 1.0,
+            "objective": 1.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 24,
+              "extra_family_tables": 41,
+              "weighted": 106
+            },
+            "recomputed": 1,
+            "relocated": 1,
+            "solve_s": 1.0221022000187077,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.0102453000145033,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "solver_bound",
+          "relocations": 1,
+          "secondary": {
+            "bound": 0.0,
+            "objective": null,
+            "solve_s": 3.0904005999909714,
+            "status": "UNKNOWN",
+            "time_limit_s": 3.0323753000353464
+          },
+          "solve_s": 4.112502800009679,
+          "total_s": 4.658323000010569,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 0,
+          "cancelled": 4,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "cancellations",
+        "seed": 1812
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.24256689997855574,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 28,
+            "extra_family_tables": 52,
+            "weighted": 132
+          },
+          "primary": {
+            "bound": -108.0,
+            "objective": 132.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 28,
+              "extra_family_tables": 52,
+              "weighted": 132
+            },
+            "recomputed": 132,
+            "relocated": 244,
+            "solve_s": 4.425320999987889,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.3574319000123065,
+            "validation_s": 0.013243499968666583,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 244,
+          "secondary": null,
+          "solve_s": 4.425320999987889,
+          "total_s": 4.681562199955806,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.4408609999809414,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 396,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 22,
+            "extra_family_tables": 33,
+            "weighted": 88
+          },
+          "primary": {
+            "bound": 0.0,
+            "objective": 0.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 22,
+              "extra_family_tables": 33,
+              "weighted": 88
+            },
+            "recomputed": 0,
+            "relocated": 0,
+            "solve_s": 0.7207067000563256,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.011566299945116043,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 0,
+          "secondary": {
+            "bound": 88.0,
+            "objective": 88.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 22,
+              "extra_family_tables": 33,
+              "weighted": 88
+            },
+            "recomputed": 88,
+            "relocated": 0,
+            "solve_s": 0.10807040001964197,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.4267099999939092,
+            "validation_s": 0.013714500004425645,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 0.8287771000759676,
+          "total_s": 1.2954679999966174,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 8,
+          "cancelled": 4,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "mixed",
+        "seed": 1812
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.2488574999733828,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 41,
+            "extra_family_tables": 49,
+            "weighted": 139
+          },
+          "primary": {
+            "bound": -125.0,
+            "objective": 139.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 41,
+              "extra_family_tables": 49,
+              "weighted": 139
+            },
+            "recomputed": 139,
+            "relocated": 191,
+            "solve_s": 4.409327100031078,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.351141000015195,
+            "validation_s": 0.012316800013650209,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 191,
+          "secondary": null,
+          "solve_s": 4.409327100031078,
+          "total_s": 4.670750799996313,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.5709155999938957,
+          "computed_relocation_lower_bound": 0,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 396,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 23,
+            "extra_family_tables": 37,
+            "weighted": 97
+          },
+          "primary": {
+            "bound": 0.0,
+            "objective": 0.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 25,
+              "extra_family_tables": 40,
+              "weighted": 105
+            },
+            "recomputed": 0,
+            "relocated": 0,
+            "solve_s": 0.9233023999840952,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.01306480000494048,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 0,
+          "secondary": {
+            "bound": 97.0,
+            "objective": 97.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 23,
+              "extra_family_tables": 37,
+              "weighted": 97
+            },
+            "recomputed": 97,
+            "relocated": 0,
+            "solve_s": 0.19290269998600706,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.0926686999970117,
+            "validation_s": 0.011368900013621897,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 1.1162050999701023,
+          "total_s": 1.7119142000447027,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 4
+        },
+        "name": "separation",
+        "seed": 1812
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.2633802999625914,
+          "computed_relocation_lower_bound": 4,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 34,
+            "extra_family_tables": 50,
+            "weighted": 134
+          },
+          "primary": {
+            "bound": -125.0,
+            "objective": 134.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 34,
+              "extra_family_tables": 50,
+              "weighted": 134
+            },
+            "recomputed": 134,
+            "relocated": 211,
+            "solve_s": 4.381930700037628,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.336618600029032,
+            "validation_s": 0.010721299971919507,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 211,
+          "secondary": null,
+          "solve_s": 4.381930700037628,
+          "total_s": 4.656337699969299,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.4375808999175206,
+          "computed_relocation_lower_bound": 4,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 400,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 21,
+            "extra_family_tables": 36,
+            "weighted": 93
+          },
+          "primary": {
+            "bound": 4.0,
+            "objective": 4.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 22,
+              "extra_family_tables": 37,
+              "weighted": 96
+            },
+            "recomputed": 4,
+            "relocated": 4,
+            "solve_s": 0.9162250999943353,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.010000300011597574,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 4,
+          "secondary": {
+            "bound": 93.0,
+            "objective": 93.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 21,
+              "extra_family_tables": 36,
+              "weighted": 93
+            },
+            "recomputed": 93,
+            "relocated": 4,
+            "solve_s": 0.5011289000394754,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.236127000034321,
+            "validation_s": 0.014948099968023598,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 1.4173540000338107,
+          "total_s": 1.8802911999518983,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 4,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "accessibility",
+        "seed": 1812
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.24426079995464534,
+          "computed_relocation_lower_bound": 4,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 26,
+            "extra_family_tables": 47,
+            "weighted": 120
+          },
+          "primary": {
+            "bound": -122.0,
+            "objective": 120.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 26,
+              "extra_family_tables": 47,
+              "weighted": 120
+            },
+            "recomputed": 120,
+            "relocated": 159,
+            "solve_s": 4.406047399970703,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.355738000036217,
+            "validation_s": 0.010487099993042648,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 159,
+          "secondary": null,
+          "solve_s": 4.406047399970703,
+          "total_s": 4.661235699953977,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.4586332999751903,
+          "computed_relocation_lower_bound": 4,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 396,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 22,
+            "extra_family_tables": 35,
+            "weighted": 92
+          },
+          "primary": {
+            "bound": 7.0,
+            "objective": 7.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 23,
+              "extra_family_tables": 39,
+              "weighted": 101
+            },
+            "recomputed": 7,
+            "relocated": 7,
+            "solve_s": 0.9945210999576375,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.011598200013395399,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "solver_bound",
+          "relocations": 7,
+          "secondary": {
+            "bound": 92.0,
+            "objective": 92.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 22,
+              "extra_family_tables": 35,
+              "weighted": 92
+            },
+            "recomputed": 92,
+            "relocated": 7,
+            "solve_s": 2.4735246999771334,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.135191200033296,
+            "validation_s": 0.0099047000403516,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 3.468045799934771,
+          "total_s": 3.9484993999940343,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 0,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": 33,
+          "new_pairs": 0
+        },
+        "name": "closure",
+        "seed": 1812
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.28279780002776533,
+          "computed_relocation_lower_bound": 10,
+          "final_source": "preference_only",
+          "final_status": "FEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": {
+            "cold_elderly": 35,
+            "extra_family_tables": 52,
+            "weighted": 139
+          },
+          "primary": {
+            "bound": -108.0,
+            "objective": 139.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 35,
+              "extra_family_tables": 52,
+              "weighted": 139
+            },
+            "recomputed": 139,
+            "relocated": 167,
+            "solve_s": 4.358528600016143,
+            "status": "FEASIBLE",
+            "time_limit_s": 4.317200799961574,
+            "validation_s": 0.01069549995008856,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": 167,
+          "secondary": null,
+          "solve_s": 4.358528600016143,
+          "total_s": 4.652372800046578,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "hint": {
+          "build_s": 0.4510293999919668,
+          "computed_relocation_lower_bound": 10,
+          "final_source": "preference_at_proven_minimum",
+          "final_status": "OPTIMAL",
+          "hinted_guests": 390,
+          "method": "hint",
+          "preferences": {
+            "cold_elderly": 22,
+            "extra_family_tables": 34,
+            "weighted": 90
+          },
+          "primary": {
+            "bound": 10.0,
+            "objective": 10.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 22,
+              "extra_family_tables": 38,
+              "weighted": 98
+            },
+            "recomputed": 10,
+            "relocated": 10,
+            "solve_s": 0.9370841999771073,
+            "status": "OPTIMAL",
+            "time_limit_s": 2.8,
+            "validation_s": 0.009744799986947328,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": "independent_lower_bound",
+          "relocations": 10,
+          "secondary": {
+            "bound": 90.0,
+            "objective": 90.0,
+            "objective_consistent": true,
+            "preference": {
+              "cold_elderly": 22,
+              "extra_family_tables": 34,
+              "weighted": 90
+            },
+            "recomputed": 90,
+            "relocated": 10,
+            "solve_s": 0.21809749997919425,
+            "status": "OPTIMAL",
+            "time_limit_s": 3.2020177999744193,
+            "validation_s": 0.017802099988330156,
+            "violations": {
+              "accessibility": 0,
+              "capacity": 0,
+              "duplicate_assignments": 0,
+              "invalid_or_closed_tables": 0,
+              "locks": 0,
+              "missing_guests": 0,
+              "separation": 0,
+              "unexpected_guests": 0
+            }
+          },
+          "solve_s": 1.1551816999563016,
+          "total_s": 1.634305100014899,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "changes": {
+          "accessibility_changes": 107,
+          "added": 0,
+          "cancelled": 0,
+          "closed_table": null,
+          "new_pairs": 0
+        },
+        "name": "impossible",
+        "seed": 1812
+      },
+      "n": 400,
+      "results": {
+        "full": {
+          "build_s": 0.2134813999873586,
+          "computed_relocation_lower_bound": 73,
+          "final_source": null,
+          "final_status": "INFEASIBLE",
+          "hinted_guests": 0,
+          "method": "full",
+          "preferences": null,
+          "primary": {
+            "bound": null,
+            "objective": null,
+            "solve_s": 1.0525366000365466,
+            "status": "INFEASIBLE",
+            "time_limit_s": 4.386516799998935
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": null,
+          "secondary": null,
+          "solve_s": 1.0525366000365466,
+          "total_s": 1.2661150000058115,
+          "violations": null
+        },
+        "hint": {
+          "build_s": 0.28710959997260943,
+          "computed_relocation_lower_bound": 73,
+          "final_source": null,
+          "final_status": "INFEASIBLE",
+          "hinted_guests": 327,
+          "method": "hint",
+          "preferences": null,
+          "primary": {
+            "bound": null,
+            "objective": null,
+            "solve_s": 0.7762592000071891,
+            "status": "INFEASIBLE",
+            "time_limit_s": 2.8
+          },
+          "primary_retry_preceded_by": null,
+          "relocation_proven_by": null,
+          "relocations": null,
+          "secondary": null,
+          "solve_s": 0.7762592000071891,
+          "total_s": 1.063434799958486,
+          "violations": null
+        }
+      }
+    }
+  ],
+  "small": [
+    {
+      "case_name": "small_add_zero",
+      "enumerated_valid_plans": 6,
+      "exhaustive_lex_optimum": [
+        0,
+        0
+      ],
+      "result": {
+        "build_s": 0.0019090999849140644,
+        "computed_relocation_lower_bound": 0,
+        "final_source": "preference_at_proven_minimum",
+        "final_status": "OPTIMAL",
+        "hinted_guests": 2,
+        "method": "hint",
+        "preferences": {
+          "cold_elderly": 0,
+          "extra_family_tables": 0,
+          "weighted": 0
+        },
+        "primary": {
+          "bound": 0.0,
+          "objective": 0.0,
+          "objective_consistent": true,
+          "preference": {
+            "cold_elderly": 0,
+            "extra_family_tables": 0,
+            "weighted": 0
+          },
+          "recomputed": 0,
+          "relocated": 0,
+          "solve_s": 0.01777049998054281,
+          "status": "OPTIMAL",
+          "time_limit_s": 2.8,
+          "validation_s": 0.0001534000039100647,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "primary_retry_preceded_by": null,
+        "relocation_proven_by": "independent_lower_bound",
+        "relocations": 0,
+        "secondary": {
+          "bound": 0.0,
+          "objective": 0.0,
+          "objective_consistent": true,
+          "preference": {
+            "cold_elderly": 0,
+            "extra_family_tables": 0,
+            "weighted": 0
+          },
+          "recomputed": 0,
+          "relocated": 0,
+          "solve_s": 0.016256600036285818,
+          "status": "OPTIMAL",
+          "time_limit_s": 4.580099199980031,
+          "validation_s": 0.0001262999721802771,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "solve_s": 0.034027100016828626,
+        "total_s": 0.03633740002987906,
+        "violations": {
+          "accessibility": 0,
+          "capacity": 0,
+          "duplicate_assignments": 0,
+          "invalid_or_closed_tables": 0,
+          "locks": 0,
+          "missing_guests": 0,
+          "separation": 0,
+          "unexpected_guests": 0
+        }
+      }
+    },
+    {
+      "case_name": "small_cancel_zero",
+      "enumerated_valid_plans": 3,
+      "exhaustive_lex_optimum": [
+        0,
+        0
+      ],
+      "result": {
+        "build_s": 0.0009064999758265913,
+        "computed_relocation_lower_bound": 0,
+        "final_source": "preference_at_proven_minimum",
+        "final_status": "OPTIMAL",
+        "hinted_guests": 2,
+        "method": "hint",
+        "preferences": {
+          "cold_elderly": 0,
+          "extra_family_tables": 0,
+          "weighted": 0
+        },
+        "primary": {
+          "bound": 0.0,
+          "objective": 0.0,
+          "objective_consistent": true,
+          "preference": {
+            "cold_elderly": 0,
+            "extra_family_tables": 0,
+            "weighted": 0
+          },
+          "recomputed": 0,
+          "relocated": 0,
+          "solve_s": 0.015317200042773038,
+          "status": "OPTIMAL",
+          "time_limit_s": 2.8,
+          "validation_s": 0.0002416999777778983,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "primary_retry_preceded_by": null,
+        "relocation_proven_by": "independent_lower_bound",
+        "relocations": 0,
+        "secondary": {
+          "bound": 0.0,
+          "objective": 0.0,
+          "objective_consistent": true,
+          "preference": {
+            "cold_elderly": 0,
+            "extra_family_tables": 0,
+            "weighted": 0
+          },
+          "recomputed": 0,
+          "relocated": 0,
+          "solve_s": 0.01537760003702715,
+          "status": "OPTIMAL",
+          "time_limit_s": 4.583486799988895,
+          "validation_s": 0.00014519999967887998,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "solve_s": 0.03069480007980019,
+        "total_s": 0.032111699983943254,
+        "violations": {
+          "accessibility": 0,
+          "capacity": 0,
+          "duplicate_assignments": 0,
+          "invalid_or_closed_tables": 0,
+          "locks": 0,
+          "missing_guests": 0,
+          "separation": 0,
+          "unexpected_guests": 0
+        }
+      }
+    },
+    {
+      "case_name": "small_mixed_tradeoff",
+      "enumerated_valid_plans": 6,
+      "exhaustive_lex_optimum": [
+        0,
+        1
+      ],
+      "result": {
+        "build_s": 0.0024328000145033,
+        "computed_relocation_lower_bound": 0,
+        "final_source": "preference_at_proven_minimum",
+        "final_status": "OPTIMAL",
+        "hinted_guests": 2,
+        "method": "hint",
+        "preferences": {
+          "cold_elderly": 1,
+          "extra_family_tables": 0,
+          "weighted": 1
+        },
+        "primary": {
+          "bound": 0.0,
+          "objective": 0.0,
+          "objective_consistent": true,
+          "preference": {
+            "cold_elderly": 1,
+            "extra_family_tables": 1,
+            "weighted": 3
+          },
+          "recomputed": 0,
+          "relocated": 0,
+          "solve_s": 0.012006700038909912,
+          "status": "OPTIMAL",
+          "time_limit_s": 2.8,
+          "validation_s": 0.00011520000407472253,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "primary_retry_preceded_by": null,
+        "relocation_proven_by": "independent_lower_bound",
+        "relocations": 0,
+        "secondary": {
+          "bound": 1.0,
+          "objective": 1.0,
+          "objective_consistent": true,
+          "preference": {
+            "cold_elderly": 1,
+            "extra_family_tables": 0,
+            "weighted": 1
+          },
+          "recomputed": 1,
+          "relocated": 0,
+          "solve_s": 0.005547499982640147,
+          "status": "OPTIMAL",
+          "time_limit_s": 4.585367199988104,
+          "validation_s": 0.0002031000331044197,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "solve_s": 0.01755420002155006,
+        "total_s": 0.02045080001698807,
+        "violations": {
+          "accessibility": 0,
+          "capacity": 0,
+          "duplicate_assignments": 0,
+          "invalid_or_closed_tables": 0,
+          "locks": 0,
+          "missing_guests": 0,
+          "separation": 0,
+          "unexpected_guests": 0
+        }
+      }
+    },
+    {
+      "case_name": "small_separation_one",
+      "enumerated_valid_plans": 2,
+      "exhaustive_lex_optimum": [
+        1,
+        0
+      ],
+      "result": {
+        "build_s": 0.0017864000401459634,
+        "computed_relocation_lower_bound": 1,
+        "final_source": "preference_at_proven_minimum",
+        "final_status": "OPTIMAL",
+        "hinted_guests": 3,
+        "method": "hint",
+        "preferences": {
+          "cold_elderly": 0,
+          "extra_family_tables": 0,
+          "weighted": 0
+        },
+        "primary": {
+          "bound": 1.0,
+          "objective": 1.0,
+          "objective_consistent": true,
+          "preference": {
+            "cold_elderly": 0,
+            "extra_family_tables": 0,
+            "weighted": 0
+          },
+          "recomputed": 1,
+          "relocated": 1,
+          "solve_s": 0.021017699968069792,
+          "status": "OPTIMAL",
+          "time_limit_s": 2.8,
+          "validation_s": 0.00033730000723153353,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "primary_retry_preceded_by": null,
+        "relocation_proven_by": "independent_lower_bound",
+        "relocations": 1,
+        "secondary": {
+          "bound": 0.0,
+          "objective": 0.0,
+          "objective_consistent": true,
+          "preference": {
+            "cold_elderly": 0,
+            "extra_family_tables": 0,
+            "weighted": 0
+          },
+          "recomputed": 0,
+          "relocated": 1,
+          "solve_s": 0.015170600032433867,
+          "status": "OPTIMAL",
+          "time_limit_s": 4.576783199992496,
+          "validation_s": 0.0003361999988555908,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "solve_s": 0.03618830000050366,
+        "total_s": 0.03889980004169047,
+        "violations": {
+          "accessibility": 0,
+          "capacity": 0,
+          "duplicate_assignments": 0,
+          "invalid_or_closed_tables": 0,
+          "locks": 0,
+          "missing_guests": 0,
+          "separation": 0,
+          "unexpected_guests": 0
+        }
+      }
+    },
+    {
+      "case_name": "small_accessibility_swap_two",
+      "enumerated_valid_plans": 1,
+      "exhaustive_lex_optimum": [
+        2,
+        0
+      ],
+      "result": {
+        "build_s": 0.0016728000482544303,
+        "computed_relocation_lower_bound": 1,
+        "final_source": "preference_at_proven_minimum",
+        "final_status": "OPTIMAL",
+        "hinted_guests": 1,
+        "method": "hint",
+        "preferences": {
+          "cold_elderly": 0,
+          "extra_family_tables": 0,
+          "weighted": 0
+        },
+        "primary": {
+          "bound": 2.0,
+          "objective": 2.0,
+          "objective_consistent": true,
+          "preference": {
+            "cold_elderly": 0,
+            "extra_family_tables": 0,
+            "weighted": 0
+          },
+          "recomputed": 2,
+          "relocated": 2,
+          "solve_s": 0.006461000011768192,
+          "status": "OPTIMAL",
+          "time_limit_s": 2.8,
+          "validation_s": 0.0002419000375084579,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "primary_retry_preceded_by": null,
+        "relocation_proven_by": "solver_bound",
+        "relocations": 2,
+        "secondary": {
+          "bound": 0.0,
+          "objective": 0.0,
+          "objective_consistent": true,
+          "preference": {
+            "cold_elderly": 0,
+            "extra_family_tables": 0,
+            "weighted": 0
+          },
+          "recomputed": 0,
+          "relocated": 2,
+          "solve_s": 0.014730700000654906,
+          "status": "OPTIMAL",
+          "time_limit_s": 4.5915625000139695,
+          "validation_s": 0.00020839995704591274,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "solve_s": 0.021191700012423098,
+        "total_s": 0.023462300014216453,
+        "violations": {
+          "accessibility": 0,
+          "capacity": 0,
+          "duplicate_assignments": 0,
+          "invalid_or_closed_tables": 0,
+          "locks": 0,
+          "missing_guests": 0,
+          "separation": 0,
+          "unexpected_guests": 0
+        }
+      }
+    },
+    {
+      "case_name": "small_closure_two",
+      "enumerated_valid_plans": 6,
+      "exhaustive_lex_optimum": [
+        2,
+        0
+      ],
+      "result": {
+        "build_s": 0.002324200002476573,
+        "computed_relocation_lower_bound": 2,
+        "final_source": "preference_at_proven_minimum",
+        "final_status": "OPTIMAL",
+        "hinted_guests": 2,
+        "method": "hint",
+        "preferences": {
+          "cold_elderly": 0,
+          "extra_family_tables": 0,
+          "weighted": 0
+        },
+        "primary": {
+          "bound": 2.0,
+          "objective": 2.0,
+          "objective_consistent": true,
+          "preference": {
+            "cold_elderly": 0,
+            "extra_family_tables": 0,
+            "weighted": 0
+          },
+          "recomputed": 2,
+          "relocated": 2,
+          "solve_s": 0.012410099967382848,
+          "status": "OPTIMAL",
+          "time_limit_s": 2.8,
+          "validation_s": 0.00033489998895674944,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "primary_retry_preceded_by": null,
+        "relocation_proven_by": "independent_lower_bound",
+        "relocations": 2,
+        "secondary": {
+          "bound": 0.0,
+          "objective": 0.0,
+          "objective_consistent": true,
+          "preference": {
+            "cold_elderly": 0,
+            "extra_family_tables": 0,
+            "weighted": 0
+          },
+          "recomputed": 0,
+          "relocated": 2,
+          "solve_s": 0.015546100039500743,
+          "status": "OPTIMAL",
+          "time_limit_s": 4.584872200002428,
+          "validation_s": 0.0003445000038482249,
+          "violations": {
+            "accessibility": 0,
+            "capacity": 0,
+            "duplicate_assignments": 0,
+            "invalid_or_closed_tables": 0,
+            "locks": 0,
+            "missing_guests": 0,
+            "separation": 0,
+            "unexpected_guests": 0
+          }
+        },
+        "solve_s": 0.02795620000688359,
+        "total_s": 0.031134999997448176,
+        "violations": {
+          "accessibility": 0,
+          "capacity": 0,
+          "duplicate_assignments": 0,
+          "invalid_or_closed_tables": 0,
+          "locks": 0,
+          "missing_guests": 0,
+          "separation": 0,
+          "unexpected_guests": 0
+        }
+      }
+    },
+    {
+      "case_name": "small_impossible_locked_separation",
+      "enumerated_valid_plans": 0,
+      "exhaustive_lex_optimum": null,
+      "result": {
+        "build_s": 0.0014122999855317175,
+        "computed_relocation_lower_bound": 1,
+        "final_source": null,
+        "final_status": "INFEASIBLE",
+        "hinted_guests": 2,
+        "method": "hint",
+        "preferences": null,
+        "primary": {
+          "bound": null,
+          "objective": null,
+          "solve_s": 0.0003266999847255647,
+          "status": "INFEASIBLE",
+          "time_limit_s": 2.8
+        },
+        "primary_retry_preceded_by": null,
+        "relocation_proven_by": null,
+        "relocations": null,
+        "secondary": null,
+        "solve_s": 0.0003266999847255647,
+        "total_s": 0.0018621999770402908,
+        "violations": null
+      }
+    }
+  ]
+}

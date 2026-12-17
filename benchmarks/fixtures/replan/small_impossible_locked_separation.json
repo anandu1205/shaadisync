@@ -1,0 +1,43 @@
+{
+  "case": {
+    "accessible": [],
+    "capacities": [
+      2,
+      2
+    ],
+    "changes": {},
+    "elderly": [],
+    "families": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    "guests": [
+      0,
+      1
+    ],
+    "heated": [],
+    "locked": {
+      "0": 0,
+      "1": 0
+    },
+    "name": "small_impossible_locked_separation",
+    "previous": {
+      "0": 0,
+      "1": 0
+    },
+    "required": [],
+    "seed": 1712,
+    "separation": [
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "enumerated_valid_plans": 0,
+  "expected_lexicographic_objective": null
+}

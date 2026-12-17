@@ -1,0 +1,5 @@
+# Synthetic fixtures and feasibility evidence
+
+The [feasibility ledger](../docs/progress/feasibility.md) describes evidence scope. The fixture manifest records paths, provenance and SHA-256 hashes. Fixtures are exact constraint inputs from F3, F4 and F6A. The initial fixture directory contains no plans. Replanning fixtures contain a prior accepted solver plan under case.previous and must only be used as the old plan for that replan.
+
+To reproduce the workload after implementation approval, load the recorded input, use the documented seed and runtime, and measure construction, solver, validation and end-to-end separately. Run the prototype-baseline weights (1 missed heat, 2 extra affinity tables) and the approved MVP zone objective (add 1 per missed requested zone) as labeled configurations. Use the same fixtures for comparisons. Add explicit zone-preference cases under Testing ownership. Keep environment/worker count, outcomes, objectives, bounds, min-move proofs and sanitization in the evidence. The application and production benchmark runner are not implemented in this commit.
