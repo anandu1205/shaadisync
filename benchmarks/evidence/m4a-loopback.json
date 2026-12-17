@@ -1,0 +1,41 @@
+{
+  "transport": "actual HTTP over loopback via Uvicorn",
+  "http": {
+    "create": 201,
+    "read_draft": 200,
+    "replace_draft": 200,
+    "initial_run": 201,
+    "run_replay": 200,
+    "get_run": 200
+  },
+  "active_guests": 3,
+  "violations": [],
+  "objective": 4,
+  "score": {
+    "E": 1,
+    "F": 1,
+    "Z": 1
+  },
+  "result": {
+    "status": "OPTIMAL",
+    "solverStatus": "OPTIMAL",
+    "preference": {
+      "missedHeat": 1,
+      "familyFragments": 1,
+      "missedZones": 1,
+      "total": 4
+    },
+    "source": "solver",
+    "bestBound": 4.0,
+    "proof": {
+      "optimalityProven": true
+    },
+    "diagnostic": null,
+    "timings": {
+      "firstCandidateSeconds": 0.00029419997008517385,
+      "totalSeconds": 0.00602559995604679,
+      "solverSeconds": 0.004309599986299872
+    }
+  },
+  "workflow_ms": 1060.402899980545
+}
