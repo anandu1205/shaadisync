@@ -1,5 +1,6 @@
 """Exercise the production FastAPI application with entirely synthetic owners and plans."""
 
+import json
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 from unittest import TestCase
@@ -11,6 +12,7 @@ from backend.domain.seating import Assignment, Guest, PreferenceScore, SeatingIn
 from backend.main import create_app
 from backend.optimization.initial import solve_initial
 from backend.optimization.verification import score_assignment, verify_assignment
+from backend.persistence.local import MemoryRepository
 
 
 def synthetic_id(label: str) -> str:
@@ -199,3 +201,59 @@ class InitialSeatingApiTest(TestCase):
                 headers={"Idempotency-Key": synthetic_id("default-off")},
             )
             self.assertEqual(response.status_code, 401)
+
+
+    def test_normalized_multibyte_draft_limit_is_distinct_from_request_limit(self):
+        with local_client() as client:
+            base = self.create_draft(client)
+            etag = client.get(base + "/draft", headers=OWNER).headers["etag"]
+            draft = {
+                "guests": [
+                    {"guestId": synthetic_id(f"cancelled-{i}"), "name": "💐" * 80, "status": "canceled"}
+                    for i in range(500)
+                ],
+                "tables": [],
+                "zones": [],
+            }
+            body = json.dumps(draft, ensure_ascii=False, separators=(",", ":")).encode()
+            self.assertLess(len(body), 256 * 1024)
+            response = client.put(
+                base + "/draft", content=body,
+                headers={
+                    **OWNER, "If-Match": etag, "Idempotency-Key": synthetic_id("normalized-limit"),
+                    "content-type": "application/json",
+                },
+            )
+            self.assertEqual(response.status_code, 413)
+            self.assertEqual(response.json()["code"], "draft_too_large")
+            self.assertEqual(client.get(base + "/draft", headers=OWNER).headers["etag"], etag)
+
+    def test_expired_run_cannot_publish_or_displace_its_replacement(self):
+        now = [0.0]
+        entered, release = Event(), Event()
+        repository = MemoryRepository(clock=lambda: now[0])
+
+        def optimizer(problem):
+            if not entered.is_set():
+                entered.set()
+                if not release.wait(timeout=10):
+                    raise RuntimeError("Synthetic synchronization timed out")
+            return solve_initial(problem)
+
+        with local_client(optimizer=optimizer, repository=repository) as client, ThreadPoolExecutor(max_workers=1) as pool:
+            base = self.create_draft(client)
+            self.populate(client, base)
+            pending = pool.submit(self.run_request, client, base)
+            try:
+                self.assertTrue(entered.wait(timeout=5))
+                now[0] = 31.0
+                old_url = f"{base}/runs/{synthetic_id('run')}"
+                self.assertEqual(client.get(old_url, headers=OWNER).json()["state"], "expired")
+                replacement = self.run_request(client, base, label="replacement")
+                self.assertEqual(replacement.status_code, 201, replacement.text)
+            finally:
+                release.set()
+            self.assertEqual(pending.result(timeout=10).status_code, 409)
+            new_url = f"{base}/runs/{synthetic_id('replacement')}"
+            self.assertEqual(client.get(new_url, headers=OWNER).json()["state"], "complete")
+            self.assertIsNone(client.get(old_url, headers=OWNER).json().get("result"))
