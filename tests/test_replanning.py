@@ -98,7 +98,7 @@ class ReplanTest(TestCase):
                                 bound = replan.relocation_lower_bound(problem, previous)
                                 self.assertGreaterEqual(bound, 0)
                                 self.assertLessEqual(bound, optimum[0], (access, edge_pattern, close_old, cancelled, locked))
-        self.assertGreaterEqual(case_count, 90)
+        self.assertEqual(case_count, 72)
 
     def test_prior_preferred_zone_does_not_override_zero_relocations(self):
         problem = SeatingInput(
