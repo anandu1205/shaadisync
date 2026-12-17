@@ -3,6 +3,7 @@
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 
+from backend.domain.replanning import Relocation, RelocationComparison
 from backend.domain.seating import Assignment, PreferenceScore, SeatingInput, SeatingInvariantError
 
 
@@ -73,3 +74,27 @@ def score_assignment(problem: SeatingInput, assignments: Iterable[Assignment]) -
         if guest.group_id is not None:
             group_tables[guest.group_id].add(table.id)
     return PreferenceScore(missed_heat, sum(len(used) - 1 for used in group_tables.values()), missed_zones)
+
+
+
+def compare_assignments(
+    previous: Iterable[Assignment], candidate: Iterable[Assignment]
+) -> RelocationComparison:
+    """Compare stable guest identities without relying on solver or table state."""
+    def indexed(assignments: Iterable[Assignment]) -> dict[str, Assignment]:
+        by_guest: dict[str, Assignment] = {}
+        for assignment in assignments:
+            if assignment.guest_id in by_guest:
+                raise SeatingInvariantError("Cannot compare seating with duplicate guest assignments")
+            by_guest[assignment.guest_id] = assignment
+        return by_guest
+
+    before, after = indexed(previous), indexed(candidate)
+    moved = tuple(
+        Relocation(guest_id, before[guest_id].table_id, after[guest_id].table_id)
+        for guest_id in sorted(before.keys() & after.keys())
+        if before[guest_id].table_id != after[guest_id].table_id
+    )
+    added = tuple(after[guest_id] for guest_id in sorted(after.keys() - before.keys()))
+    cancelled = tuple(before[guest_id] for guest_id in sorted(before.keys() - after.keys()))
+    return RelocationComparison(moved, added, cancelled)
