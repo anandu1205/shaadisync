@@ -3,7 +3,7 @@ import type { Draft, History, Inputs, Plan, Result, Run } from './types'
 
 type Props = {
   draft: Draft; accepted?: Plan; candidate?: Run; historical?: Plan; history: History[]
-  moreHistory: boolean; blocked: boolean; pending: boolean; generate: () => void
+  moreHistory: boolean; blocked: boolean; pending: boolean; retryMissing: boolean; generate: () => void
   accept: () => void; discard: () => void; showCurrent: () => void
   showHistory: (version: number) => void; loadMore: () => void
 }
@@ -136,7 +136,8 @@ export function Review(props: Props) {
       </div>
       <div className="actions">
         <button className="primary" disabled={blocked && !pending} onClick={props.generate}>
-          {pending ? 'Check run status' : draft.acceptedPlanVersion ? 'Generate replan' : 'Generate initial plan'}</button>
+          {props.retryMissing ? 'Retry same run' : pending ? 'Check run status' :
+            draft.acceptedPlanVersion ? 'Generate replan' : 'Generate initial plan'}</button>
         {historical && <button onClick={props.showCurrent}>Back to current review</button>}
         {candidateShown && <><button onClick={props.discard}>Discard candidate</button>
           {activeResult?.assignments && <button className="accent" disabled={blocked} onClick={props.accept}>Accept candidate</button>}</>}

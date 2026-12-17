@@ -1,8 +1,10 @@
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
+from starlette.requests import Request
 
-from backend.main import create_app
+from backend.main import _production_optimizer, _production_replanner, create_app
+from backend.domain.seating import SeatingInput
 
 
 def create(client, title="Synthetic wedding", owner="alice"):
@@ -86,3 +88,26 @@ def test_cloud_owner_comes_only_from_access_token_claims_in_gateway_scope():
         assert client.get("/v1/weddings").status_code == 401
         claims.update(token_use="access", client_id="untrusted-client")
         assert client.get("/v1/weddings").status_code == 401
+
+
+def test_lambda_solve_caps_preserve_persistence_time_and_local_limits(monkeypatch):
+    from backend.optimization import initial, replan
+
+    class Context:
+        def __init__(self, milliseconds):
+            self.milliseconds = milliseconds
+
+        def get_remaining_time_in_millis(self):
+            return self.milliseconds
+
+    def budget(_problem, *_previous, limits):
+        assert limits.validation_reserve_seconds == 0.35
+        return limits.total_seconds
+
+    monkeypatch.setattr(initial, "solve_initial", budget)
+    monkeypatch.setattr(replan, "solve_replan", budget)
+    problem = SeatingInput((), (), ())
+    for remaining, expected in [(None, (9.5, 4.6)), (19000, (9.5, 4.6)), (7250, (2.25, 2.25)), (3000, (0, 0))]:
+        scope = {"type": "http"} if remaining is None else {"type": "http", "aws.context": Context(remaining)}
+        request = Request(scope)
+        assert (_production_optimizer(problem, request), _production_replanner(problem, (), request)) == expected

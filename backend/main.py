@@ -5,6 +5,7 @@ import os
 import re
 import json
 from collections.abc import Callable
+from dataclasses import replace
 from hashlib import sha256
 from typing import Annotated
 from uuid import UUID, uuid4
@@ -23,11 +24,12 @@ from backend.api.contracts import (
     WeddingListView, WeddingSummaryView, WeddingView, ZoneInput,
 )
 from backend.api.csv_preview import CSV_BYTES, CsvError, preview_csv
-from backend.domain.replanning import ReplanResult
-from backend.domain.seating import Assignment, SeatingInput, SeatingInvariantError, SeatingResult, SolverStatus
+from backend.domain.replanning import ReplanLimits, ReplanResult
+from backend.domain.seating import Assignment, SeatingInput, SeatingInvariantError, SeatingResult, SolveLimits, SolverStatus
 from backend.persistence.local import Draft, MemoryRepository, Plan, Repository, RepositoryError, Run, plan_assignments
 
 MAX_REQUEST_BYTES = 256 * 1024
+FINALIZATION_RESERVE_SECONDS = 5.0
 SAFE_ID = re.compile(r"^[a-zA-Z0-9_-]{1,80}$")
 ETAG = re.compile(r'^"([1-9][0-9]{0,17})"$')
 ERRORS = {
@@ -124,16 +126,28 @@ def _cloud_environment() -> bool:
     )
 
 
-def _production_optimizer(problem: SeatingInput) -> SeatingResult:
+def _available_compute_seconds(request: Request, ceiling: float) -> float:
+    context = request.scope.get("aws.context")
+    if context is None:
+        return ceiling
+    remaining = context.get_remaining_time_in_millis() / 1000
+    return min(ceiling, max(0.0, remaining - FINALIZATION_RESERVE_SECONDS))
+
+
+def _production_optimizer(problem: SeatingInput, request: Request) -> SeatingResult:
     from backend.optimization.initial import solve_initial
 
-    return solve_initial(problem)
+    limits = SolveLimits()
+    return solve_initial(problem, limits=replace(limits, total_seconds=_available_compute_seconds(request, limits.total_seconds)))
 
 
-def _production_replanner(problem: SeatingInput, previous: tuple[Assignment, ...]) -> ReplanResult:
+def _production_replanner(
+    problem: SeatingInput, previous: tuple[Assignment, ...], request: Request,
+) -> ReplanResult:
     from backend.optimization.replan import solve_replan
 
-    return solve_replan(problem, previous)
+    limits = ReplanLimits()
+    return solve_replan(problem, previous, limits=replace(limits, total_seconds=_available_compute_seconds(request, limits.total_seconds)))
 
 
 def _check_result(
@@ -352,8 +366,6 @@ def create_app(
     """Build a local app. Cloud signals always override local authentication."""
     cloud = bool(cloud_mode) or _cloud_environment()
     local = local_auth and not cloud
-    solve = optimizer if optimizer is not None else _production_optimizer
-    replan = replanner if replanner is not None else _production_replanner
     store = repository if repository is not None else MemoryRepository()
     app = FastAPI(
         title="ShaadiSync", version="0.1.0",
@@ -473,7 +485,7 @@ def create_app(
         return _view_draft(draft)
 
     @app.put("/v1/weddings/{wedding_id}/runs/{run_id}", status_code=201, response_model=RunView)
-    def start_run(wedding_id: UUID, run_id: UUID, body: RunInput, response: Response, owner: Owner):
+    def start_run(wedding_id: UUID, run_id: UUID, body: RunInput, request: Request, response: Response, owner: Owner):
         run, seating = store.claim_run(
             owner, wedding_id, run_id, body.input_revision, body.mode, body.base_plan_version,
         )
@@ -490,7 +502,10 @@ def create_app(
             previous = None
             if run.base_plan_version is not None:
                 previous = plan_assignments(store.get_plan(owner, wedding_id, run.base_plan_version))
-            result = solve(seating) if previous is None else replan(seating, previous)
+            if previous is None:
+                result = optimizer(seating) if optimizer else _production_optimizer(seating, request)
+            else:
+                result = replanner(seating, previous) if replanner else _production_replanner(seating, previous, request)
             _check_candidate(seating, result, previous)
             completed = Run(
                 run.id, run.input_revision, run.lease_deadline, "complete", result,

@@ -11,7 +11,7 @@ from time import time
 from typing import Callable
 from uuid import UUID, uuid4
 
-from botocore.exceptions import BotoCoreError, ClientError
+from botocore.exceptions import BotoCoreError, ClientError, ConnectionError, HTTPClientError
 
 from backend.domain.seating import Assignment, SeatingInput, SeatingResult
 from backend.domain.replanning import ReplanResult
@@ -96,6 +96,10 @@ class DynamoRepository:
     def _transact(self, *operations: dict) -> bool:
         try:
             self._client.transact_write_items(TransactItems=list(operations))
+        except (ConnectionError, HTTPClientError):
+            # The server may have committed before the connection failed. A retry
+            # must reuse the original request key and check its durable receipt.
+            raise RepositoryError("storage_busy") from None
         except (BotoCoreError, ClientError) as exc:
             detail = getattr(exc, "response", {})
             code = detail.get("Error", {}).get("Code")

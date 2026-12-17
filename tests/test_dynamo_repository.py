@@ -5,6 +5,7 @@ from uuid import UUID
 import boto3
 from botocore import UNSIGNED
 from botocore.config import Config
+from botocore.exceptions import ReadTimeoutError
 from botocore.stub import ANY, Stubber
 import pytest
 
@@ -50,6 +51,18 @@ def _owner_head():
 
 def _wedding(sk):
     return {"PK": {"S": f"WEDDING#{WEDDING}"}, "SK": {"S": sk}}
+
+
+def test_dynamo_ambiguous_write_prompts_same_key_retry(stubbed, monkeypatch):
+    repository, stub = stubbed
+    _get(stub, {"PK": {"S": f"OWNER#{OWNER}"}, "SK": {"S": f"CREATE#{RECEIPT}"}})
+
+    def timed_out(**_):
+        raise ReadTimeoutError(endpoint_url="http://127.0.0.1:1")
+
+    monkeypatch.setattr(repository._client, "transact_write_items", timed_out)
+    with pytest.raises(RepositoryError, match="storage_busy"):
+        repository.create_wedding(OWNER, RECEIPT, "Synthetic wedding")
 
 
 def test_dynamo_lists_weddings_in_owner_partition(stubbed):

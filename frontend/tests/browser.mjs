@@ -59,8 +59,22 @@ try {
   await save()
 
   await button('Seating').click()
+  let lostRun
+  const interceptMissingRun = async route => {
+    if (route.request().method() !== 'PUT') return route.continue()
+    if (!lostRun) {
+      lostRun = {url: route.request().url(), data: route.request().postDataJSON()}
+      return route.abort()
+    }
+    assert.equal(route.request().url(), lostRun.url)
+    assert.deepEqual(route.request().postDataJSON(), lostRun.data)
+    return route.continue()
+  }
+  await page.route('**/v1/weddings/*/runs/*', interceptMissingRun)
   await button('Generate initial plan').click()
+  await button('Retry same run').click()
   await heading('Candidate seating').waitFor()
+  await page.unroute('**/v1/weddings/*/runs/*', interceptMissingRun)
   await fill('Find seated guest', 'Asha')
   await page.getByRole('button', {name: /^Marigold Garden Pavilion 1/}).click()
   await page.getByRole('listitem').getByText('Asha Example', {exact: true}).waitFor()
@@ -80,8 +94,19 @@ try {
   await save()
 
   await button('Seating').click()
+  let submittedReplan = 0
+  const loseReplanResponse = async route => {
+    if (route.request().method() !== 'PUT') return route.continue()
+    submittedReplan += 1
+    const actual = await route.fetch()
+    assert.equal(actual.status(), 201)
+    await route.abort()
+  }
+  await page.route('**/v1/weddings/*/runs/*', loseReplanResponse)
   await button('Generate replan').click()
   await heading('Before and after').waitFor()
+  await page.unroute('**/v1/weddings/*/runs/*', loseReplanResponse)
+  assert.equal(submittedReplan, 1)
   assert.equal(await page.getByRole('row', {name: 'Asha Example Marigold Jasmine'}).count(), 1)
   assert.equal(await page.getByRole('table').getByRole('row').count(), 2)
   await page.getByText('Minimum relocations proven', {exact: false}).waitFor()
@@ -134,7 +159,7 @@ try {
   assert.equal(await page.getByLabel('Zone 1 name', {exact: true}).inputValue(), 'Unsaved garden label')
   assert.deepEqual(failures, [])
   assert.ok([...durable.entries()].some(([route, code]) => route.endsWith('/plans') && code === 201))
-  console.log('Browser acceptance passed: import, venue, initial plan, exact changes, immutable versions, infeasible edit, mobile, reopen and stale draft.')
+  console.log('Browser acceptance passed, including missing-run retry, lost-response recovery, immutable versions and stale draft.')
 } finally {
   await browser.close()
 }

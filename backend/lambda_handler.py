@@ -10,13 +10,15 @@ from backend.persistence.dynamodb import DynamoRepository
 @lru_cache(maxsize=1)
 def _adapter():
     import boto3
+    from botocore.config import Config
     from mangum import Mangum
 
     table = os.environ["SHAADISYNC_TABLE_NAME"]
     client_id = os.environ["SHAADISYNC_COGNITO_CLIENT_ID"]
     if not client_id:
         raise RuntimeError("A Cognito app client is required")
-    repository = DynamoRepository(boto3.client("dynamodb"), table)
+    config = Config(connect_timeout=0.5, read_timeout=1.0, retries={"mode": "standard", "total_max_attempts": 1})
+    repository = DynamoRepository(boto3.client("dynamodb", config=config), table)
     return Mangum(create_app(cloud_mode=True, gateway_client_id=client_id, repository=repository), lifespan="off")
 
 

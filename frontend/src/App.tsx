@@ -9,6 +9,7 @@ const id = () => crypto.randomUUID()
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 const sections = ['Weddings', 'Guests', 'Venue', 'Seating'] as const
 type Section = typeof sections[number]
+type PendingRun = Pick<Run, 'runId' | 'mode' | 'inputRevision' | 'basePlanVersion'> & {missing?: boolean}
 const diagnosticText = (error: unknown) => error instanceof Error ? error.message : 'The request failed.'
 
 export default function App() {
@@ -27,7 +28,7 @@ export default function App() {
   const [error, setError] = useState('')
   const [csv, setCsv] = useState<CsvPreview>()
   const [candidate, setCandidate] = useState<Run>()
-  const [pending, setPending] = useState<string>()
+  const [pending, setPending] = useState<PendingRun>()
   const [accepted, setAccepted] = useState<Plan>()
   const [historyPlan, setHistoryPlan] = useState<Plan>()
   const [history, setHistory] = useState<History[]>([])
@@ -180,44 +181,51 @@ export default function App() {
     setCandidate(run)
   }
 
-  async function poll(runId: string) {
+  async function poll(run: PendingRun) {
+    let missing = false
     for (let attempt = 0; attempt < 4; attempt += 1) {
       await pause(650)
       try {
-        const {data} = await request<Run>(path + '/runs/' + runId)
+        const {data} = await request<Run>(path + '/runs/' + run.runId, {timeoutMs: 2500})
+        setPending({...run, missing: false})
         if (data.state !== 'running' || attempt === 3) {
           showRun(data)
           return
         }
       } catch (caught) {
         if (!(caught instanceof ApiError) || ![0, 404, 502, 503, 504].includes(caught.status)) throw caught
+        missing = caught.status === 404
       }
     }
-    setNotice('The run could not be confirmed. Check this run again before starting another.')
+    setPending({...run, missing})
+    setNotice(missing ? 'The server has no record of this run. You can retry the same run.' :
+      'The run could not be confirmed. Check this run again before starting another.')
   }
 
   function generate() {
     if (!draft) return
-    const runId = pending || id()
-    void perform(pending ? 'Checking run' : 'Computing seating', async () => {
-      if (pending) return poll(runId)
-      setPending(runId)
+    const run: PendingRun = pending || {
+      runId: id(), mode: draft.acceptedPlanVersion ? 'replan' : 'initial',
+      inputRevision: draft.inputRevision, basePlanVersion: draft.acceptedPlanVersion,
+    }
+    void perform(pending && !pending.missing ? 'Checking run' : 'Computing seating', async () => {
+      if (pending && !pending.missing) return poll(run)
+      setPending({...run, missing: false})
       setCandidate(undefined)
-      let run
+      let response
       try {
-        const {data} = await request<Run>(path + '/runs/' + runId, {
+        const {data} = await request<Run>(path + '/runs/' + run.runId, {
           method: 'PUT',
-          body: {mode: draft.acceptedPlanVersion ? 'replan' : 'initial',
-            inputRevision: draft.inputRevision, basePlanVersion: draft.acceptedPlanVersion},
+          body: {mode: run.mode, inputRevision: run.inputRevision, basePlanVersion: run.basePlanVersion},
         })
-        run = data
+        response = data
       } catch (caught) {
-        if (caught instanceof ApiError && [0, 502, 503, 504].includes(caught.status)) return poll(runId)
+        if (caught instanceof ApiError && [0, 502, 503, 504].includes(caught.status)) return poll(run)
         setPending(undefined)
         throw caught
       }
-      if (run.state === 'running') return poll(runId)
-      showRun(run)
+      if (response.state === 'running') return poll(run)
+      showRun(response)
     })
   }
 
@@ -297,7 +305,7 @@ export default function App() {
           {section === 'Venue' && <VenueEditor draft={draft} edit={edit} />}
           {section === 'Seating' && <Review draft={draft} accepted={accepted} candidate={candidate}
             historical={historyPlan} history={history} moreHistory={Boolean(historyCursor)} blocked={dirty || stale}
-            pending={Boolean(pending)} generate={generate} accept={accept}
+            pending={Boolean(pending)} retryMissing={Boolean(pending?.missing)} generate={generate} accept={accept}
             discard={() => setCandidate(undefined)} showCurrent={() => setHistoryPlan(undefined)}
             showHistory={version => void perform('Loading accepted version', async () =>
               setHistoryPlan((await request<Plan>(path + '/plans/' + version)).data))}
