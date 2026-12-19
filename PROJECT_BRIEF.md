@@ -16,7 +16,7 @@ ShaadiSync helps winter-wedding planners seat guests within access, capacity, se
 
 ## Verified evidence and limitations
 
-The [feasibility ledger](docs/progress/feasibility.md) indexes the sanitized trials and fixtures. A first valid polished initializer candidate appeared in 40.45–58.01 ms in eight one-worker Windows trials. This is distinct from the full 9.41–9.48 second trials. Cloud hybrid performance and the additional zone objective are unverified. At 1,769 MB, the unseeded 400-guest AWS initial trials returned UNKNOWN; warm F4 closure proved eight moves and addition produced one move without a minimality proof. The 3,538 MB rejection has no confirmed account-specific explanation.
+The [feasibility ledger](docs/progress/feasibility.md) indexes the earlier sanitized trials and fixtures. M6D verified the deployed hybrid initializer and zone objective at 1,769 MB, one solver worker. All nine representative feasible cloud trials met the performance targets, six replans proved the minimum relocation count, and 12 complete plans passed independent validation. Initial preference optimality remains unproven. See the [final cloud evidence](docs/progress/m6d-acceptance.md) for measured times, bounds and limitations. The earlier 3,538 MB rejection has no confirmed account-specific explanation.
 
 ## Schedule and approval gates
 

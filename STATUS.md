@@ -11,7 +11,8 @@
 | M6A | Approved preflight |
 | M6B | Approved. Backend stack deployed and verified. |
 | M6C | Approved. Live frontend and two-owner integration verified. |
-| M6D | Cloud performance and final technical acceptance checks passed. Awaiting human approval. |
-| M7 | Separate human approval required |
+| M6D | Approved at c2c3b79897d69620b648926c1d424751bfa3b684. Final technical acceptance passed. |
+| M7A | Approved. README and repository presentation complete. |
+| M7B | Separate human approval required |
 
 [M5 acceptance evidence](docs/progress/milestone-5.md) records local acceptance. [M6B deployment evidence](docs/progress/m6b-deployment.md) records the live backend. [M6C evidence](docs/progress/m6c-deployment.md) records live frontend and security checks. [M6D evidence](docs/progress/m6d-acceptance.md) records representative cloud performance and final technical acceptance.
